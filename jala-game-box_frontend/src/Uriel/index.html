@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>  
+<head>  
+    <title>Página do Jogo</title>
+    <!-- FONTES E ÍCONES -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <img src="JalaLogo.png" alt="Logo do site" class="logo">
+        <div class="right-side">
+            <!-- Caixa de busca -->
+            <div class="search-box">
+                <input type="text" placeholder="Buscar Jogos" class="search">
+                <span class="search-icon">🔍</span>
+            </div>
+            <!-- Usuário -->
+            <div class="user-box">
+                <img src="usuario.png" class="icon">
+                <span class="arrow">▼</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== BANNER PRINCIPAL ===== -->
+        <section class="banner">
+            <div class="banner-content">
+                <!-- Fundo decorativo -->
+                <div class="bg-behind"></div>
+
+                <!-- Capa do jogo -->
+                <img src="Jogo.png" class="game-cover">
+
+                <!-- Informações do jogo -->
+                <div class="game-info">
+                    <h1 class="game-title">The Quarry</h1>
+                    <p class="game-desc">
+                        Ao anoitecer do último dia do acampamento de verão, nove monitores são jogados em uma imprevisível noite de horrores. 
+                        A única coisa pior que os moradores locais sanguinários e as criaturas sinistras que estão caçando eles são as escolhas que você vai ter que fazer para eles sobreviverem.
+                    </p>
+
+                    <!-- Tags do jogo -->
+                    <div class="tags">
+                        <span>Terror</span>
+                        <span>Decisões</span>
+                        <span>Vários finais</span>
+                        <span>Drama</span>
+                    </div>
+
+                    <!-- Linha de avaliação -->
+                    <div class="rating-line">
+                        <div class="stars">★ ★ ★ ★ ★</div>
+                        <span class="release-date">20/Set/2024</span>
+                        <span class="score">80%</span>
+                    </div>
+                </div>
+
+                <!-- ===== CARD DE AVALIAÇÃO LATERAL ===== -->
+                <div class="review-box">
+                    <h3>Avalie</h3>
+                    <!-- Like/Dislike -->
+                    <div class="like-dislike">
+                        <span class="like"><i class="fa-regular fa-thumbs-up"></i></span>
+                        <span class="dislike"><i class="fa-regular fa-thumbs-down"></i></span>
+                    </div>
+                    <!-- Estrelas -->
+                    <div class="stars-box">
+                        <span data-value="1">★</span>
+                        <span data-value="2">★</span>
+                        <span data-value="3">★</span>
+                        <span data-value="4">★</span>
+                        <span data-value="5">★</span>
+                    </div>
+                    <!-- Informações do user -->
+                    <div class="user-info">
+                        <img src="usuario.png" alt="Usuário" class="user-icon">
+                        <span class="user-name">Usuário</span>
+                    </div>
+                    <textarea class="review-text" placeholder="Sua avaliação..."></textarea>
+                    <button class="send-btn">Enviar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CABEÇALHO DE AVALIAÇÕES ===== -->
+        <section class="reviews-header">
+            <h2>Avaliações</h2>
+            <div class="order">
+                <span>Ordenar por:</span>
+                <select>
+                    <option>Mais recentes</option>
+                    <option>Melhores notas</option>
+                    <option>Piores notas</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- ===== LISTA DE AVALIAÇÕES ===== -->
+        <section class="reviews-list">
+            <!-- Avaliação 1 -->
+            <div class="review-item">
+                <div class="review-top">
+                    <img src="usuario.png" alt="Usuário" class="review-user-icon">
+                    <div class="review-user-info">
+                        <div class="review-username-stars">
+                            <span class="review-username">username</span>
+                            <span class="review-stars">★ ★ ★ ★ ☆</span>
+                        </div>
+                        <span class="review-date">Publicada: 06/out/2025</span>
+                    </div>
+                    <div class="review-status">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                </div>
+                <div class="review-body">
+                    Adorei o jogo, gráficos incríveis e a história prende bastante. Recomendo para quem gosta de decisões difíceis!
+                </div>
+            </div>
+
+            <!-- Avaliação 2 -->
+            <div class="review-item">
+                <div class="review-top">
+                    <img src="usuario.png" alt="Usuário" class="review-user-icon">
+                    <div class="review-user-info">
+                        <div class="review-username-stars">
+                            <span class="review-username">username2</span>
+                            <span class="review-stars">★ ★ ★ ☆ ☆</span>
+                        </div>
+                        <span class="review-date">Publicada: 05/out/2025</span>
+                    </div>
+                    <div class="review-status status-red">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                </div>
+                <div class="review-body">
+                    Achei o jogo interessante, mas senti que alguns finais foram previsiveis.
+                </div>
+            </div>
+
+            <!-- Avaliação 3 -->
+            <div class="review-item">
+                <div class="review-top">
+                    <img src="usuario.png" alt="Usuário" class="review-user-icon">
+                    <div class="review-user-info">
+                        <div class="review-username-stars">
+                            <span class="review-username">username3</span>
+                            <span class="review-stars">★ ★ ★ ☆ ☆</span>
+                        </div>
+                        <span class="review-date">Publicada: 05/out/2025</span>
+                    </div>
+                    <div class="review-status status-red">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                </div>
+                <div class="review-body">
+                    Achei o jogo mais ou menos, às vezes sentia que era meio sem conteúdo para alguns finais.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <nav>
+            <a href="">Sobre nós</a>
+            <a href="">O Projeto</a>
+            <a href="">Jala University</a>
+            <a href="">
+                LinkedIn
+                <img src="linkedin.png" class="social-icon">
+            </a>
+        </nav>
+        <p>2025</p>
+    </footer>
+
+    <!-- ===== SCRIPT INTERATIVO ===== -->
+    <script>
+        // ===== LIKE/DISLIKE =====
+        const like = document.querySelector('.like');
+        const dislike = document.querySelector('.dislike');
+
+        like.addEventListener('click', () => {
+            like.classList.add('ativo');
+            dislike.classList.remove('ativo');
+        });
+
+        dislike.addEventListener('click', () => {
+            dislike.classList.add('ativo');
+            like.classList.remove('ativo');
+        });
+
+        // ===== ESTRELAS =====
+        const stars = document.querySelectorAll('.stars-box span');
+        stars.forEach((star, i) => {
+            star.addEventListener('click', () => {
+                stars.forEach((s, j) => {
+                    if (j <= i) s.classList.add('marcada');
+                    else s.classList.remove('marcada');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

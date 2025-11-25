@@ -1,0 +1,471 @@
+/* ==========================================
+   RESET E BASE
+   ========================================== */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+header {
+    background-color: rgb(0, 0, 0);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 150px;
+}
+
+.logo {
+    height: 100px;
+}
+
+.right-side {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* ===== CAIXA DE BUSCA ===== */
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    top: -2px;
+}
+
+.search {
+    padding: 5px 35px 5px 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.search-icon {
+    position: absolute;
+    right: 10px;
+    color: black;
+    pointer-events: none;
+}
+
+/* ===== USUÁRIO ===== */
+.user-box {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+}
+
+.icon {
+    height: 27px;
+    filter: invert(1);
+}
+
+.arrow {
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    position: relative;
+    top: -6px;
+}
+
+/* ==========================================
+   NAV
+   ========================================== */
+nav {
+    background-color: black;
+    padding: 5px 0;
+    width: 100%;
+    text-align: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 0 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a:hover {
+    color: rgb(0, 26, 255);
+}
+
+.social-icon {
+    height: 25px;
+}
+
+/* ==========================================
+   MAIN
+   ========================================== */
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ==========================================
+   BANNER PRINCIPAL
+   ========================================== */
+.banner {
+    width: 100%;
+    padding: 120px 0 60px 0;
+    position: relative;
+}
+
+.banner-content {
+    width: 80%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    position: relative;
+}
+
+/* ===== FUNDO DECORATIVO ===== */
+.bg-behind {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 750px;
+    height: 550px;
+    background-image: url('fogueira.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+    border-radius: 50%;
+    filter: brightness(0.7);
+    opacity: 0.9;
+    box-shadow: inset 0 0 130px 85px rgba(0,0,0,1);
+}
+
+.bg-behind::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0,0,0,0) 50%, rgba(0,0,0,0.95) 100%);
+}
+
+/* ===== CAPA DO JOGO ===== */
+.game-cover {
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ===== INFORMAÇÕES DO JOGO ===== */
+.game-info {
+    max-width: 450px;
+    color: white;
+    padding-top: 80px;
+}
+
+.game-title {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.game-desc {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.rating-line {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stars {
+    font-size: 30px;
+    color: rgb(0, 150, 255);
+}
+
+.release-date {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.score {
+    background: green;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: auto;
+}
+
+/* ==========================================
+   CARD LATERAL DO USUÁRIO
+   ========================================== */
+.review-box {
+    background: rgba(30,30,30,0.35);
+    padding: 15px;
+    border-radius: 10px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: white;
+    text-align: center;
+    margin-top: 70px;
+    align-items: center;
+    transform: scale(0.9);
+}
+
+.review-box h3 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.like-dislike {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.stars-box {
+    font-size: 16px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    filter: invert(1);
+}
+
+.user-name {
+    font-size: 12px;
+}
+
+.username, .review-text {
+    width: 100%;
+    border: none;
+    padding: 5px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.review-text {
+    height: 80px;
+}
+
+.send-btn {
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    background: rgb(0,70,150);
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* ===== LIKE/DISLIKE INTERATIVO ===== */
+.like, .dislike {
+    cursor: pointer;
+    font-size: 20px;
+    transition: transform 0.1s, color 0.2s;
+}
+
+.like.ativo i, .dislike.ativo i {
+    color: rgb(0,150,255);
+    transform: scale(1.3);
+}
+
+.like i, .dislike i {
+    color: white;
+}
+
+/* ===== ESTRELAS INTERATIVAS ===== */
+.stars-box span {
+    cursor: pointer;
+    font-size: 25px;
+    transition: transform 0.1s;
+}
+
+.stars-box span.marcada {
+    color: rgb(0,150,255);
+    transform: scale(1.2);
+}
+
+/* ==========================================
+   CABEÇALHO DE AVALIAÇÕES
+   ========================================== */
+.reviews-header {
+    width: 80%;
+    margin: 40px auto 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.reviews-header::after {
+    content:"";
+    position: absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background-color: rgb(0,140,255);
+    border-radius:2px;
+}
+
+.order select {
+    background: transparent;
+    color:white;
+    border:none;
+    border-bottom: 2px solid rgb(0,140,255);
+    padding:5px;
+}
+
+/* ==========================================
+   LISTA DE AVALIAÇÕES
+   ========================================== */
+.reviews-list {
+    width: 80%;
+    margin: 20px auto 50px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+/* ===== ITEM DE AVALIAÇÃO ===== */
+.review-item {
+    background-color: rgb(20,20,20);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* ===== TOPO DO CARD ===== */
+.review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.review-user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color:#aaa;
+}
+
+.review-user-info {
+    flex: 1;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.review-username-stars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.review-username {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.review-stars {
+    color: rgb(0,150,255);
+    font-size:14px;
+}
+
+.review-date {
+    font-size:10px;
+    color:#aaa;
+}
+
+.review-status {
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:14px;
+    color:white;
+    background-color: rgb(0,150,255);
+}
+
+.review-status.status-red {
+    background-color: rgb(150,0,50);
+}
+
+/* ===== CORPO DO CARD ===== */
+.review-body {
+    font-size:12px;
+    color:#ccc;
+    line-height:1.3;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+footer {
+    background-color: rgb(0,0,0);
+    color:white;
+    text-align:center;
+    width:100%;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    font-size:10px;
+}
+
+footer a {
+    text-decoration:none;
+    color:white;
+}
