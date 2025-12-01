@@ -29,15 +29,12 @@ export class AuthGuard implements CanActivate {
     }
 
     try {
-      // ✅ CORREÇÃO 1: Atribuição segura com tipagem explícita para o payload
       const payload: JwtPayload = await this.jwtService.verifyAsync(token, {
         secret: process.env.JWT_SECRET_KEY,
       });
 
-      // Garante que o ID do usuário seja do tipo correto para a busca no banco
-      const userId = Number(payload.sub); 
+      const userId = Number(payload.sub);
 
-      // Busca o usuário no banco usando o ID (payload.sub)
       const user = await this.userRepository.findOne({
         select: ['id'],
         where: { id: userId },
@@ -47,7 +44,7 @@ export class AuthGuard implements CanActivate {
         throw new UnauthorizedException('Usuário não encontrado');
       }
 
-      // Anexa o objeto User limpo (com ID) ao Request
+      //anexa o objeto User limpo (com ID) ao Request
       request['user'] = user;
       return true;
     } catch (error: any) {
