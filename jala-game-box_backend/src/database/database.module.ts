@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { User } from 'src/entities/user';
+import { Game } from 'src/entities/game';
 
 @Module({
   imports: [
@@ -13,7 +14,7 @@ import { User } from 'src/entities/user';
       username: process.env.DB_USERNAME!,
       password: process.env.DB_PASSWORD!,
       database: process.env.DB_DATABASE!,
-      entities: [User],
+      entities: [User,Game],
       synchronize: true,
     }),
   ],
