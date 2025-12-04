@@ -1,6 +1,6 @@
 export enum Genero{
 ACAO = "Ação",
-RPG = " RPG",
+RPG = "RPG",
 AVENTURA = "Aventura",
 FPS = "FPS",
 INDIE = "Indie",

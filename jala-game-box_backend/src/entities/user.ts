@@ -7,9 +7,10 @@ import {
   CreateDateColumn,
   BeforeInsert,
   BeforeUpdate,
+  OneToMany,
 } from 'typeorm';
 import { hashSync } from 'bcryptjs';
-
+import { Assessment } from './assessment';
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
@@ -43,6 +44,9 @@ export class User {
       this.password = hashSync(this.password, 10);
     }
   }
+
+  @OneToMany(() => Assessment, (assessment) => assessment.game)
+  assessments: Assessment[];
 
   @CreateDateColumn()
   createdAt: Date;

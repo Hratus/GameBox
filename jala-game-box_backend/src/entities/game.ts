@@ -7,11 +7,9 @@ import {
   DeleteDateColumn,
   UpdateDateColumn,
   CreateDateColumn,
-  BeforeInsert,
-  BeforeUpdate,
+  OneToMany,
 } from 'typeorm';
-
-
+import { Assessment } from './assessment';
 
 @Entity()
 export class Game{
@@ -19,7 +17,7 @@ export class Game{
 @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()  
+  @Column()
   name: string;
 
   @Column()
@@ -28,8 +26,8 @@ export class Game{
   @Column()
   background_image: string;
 
-  @Column()
-  media: number;
+  @Column({ type: 'numeric', precision: 3, scale: 1 }) // Exemplo: 4.7
+    media: number;
 
   @Column()
   data_lancamento: string;
@@ -46,7 +44,10 @@ export class Game{
   @Column({type: 'enum',
     enum: Plataformas
   })
-  plataforma: Plataformas
+  plataforma: Plataformas;
+
+  @OneToMany(() => Assessment, (assessment) => assessment.game)
+  assessments: Assessment[];
 
   @CreateDateColumn()
   createdAt: Date;
