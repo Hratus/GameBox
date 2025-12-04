@@ -5,13 +5,13 @@ import {
   DeleteDateColumn,
   UpdateDateColumn,
   CreateDateColumn,
-  ManyToOne, // Adicionado para os relacionamentos
-  JoinColumn, // Adicionado para especificar a coluna da FK
+  ManyToOne, 
+  JoinColumn, 
 } from 'typeorm';
 
-// Supondo que você tenha uma entidade User
+
 import { User } from './user';
-// Supondo que você tenha uma entidade Game
+
 import { Game } from './game';
 
 @Entity()
@@ -19,29 +19,29 @@ export class Assessment {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ name: 'score' }) // 'nivel' soa mais como um score/pontuação
+  @Column({ name: 'score' }) 
   score: number;
 
   @Column()
-  comment: string; // Corrigido de 'commnet' para 'comment'
+  comment: string; 
 
-  // --- RELACIONAMENTOS ---
+ 
 
-  // Uma avaliação pertence a UM usuário
+  
   @ManyToOne(() => User, (user) => user.assessments, {
-    nullable: false, // Uma avaliação DEVE ter um usuário
+    nullable: false, 
   })
-  @JoinColumn({ name: 'userId' }) // A coluna que armazena a FK será 'userId'
+  @JoinColumn({ name: 'userId' })
   user: User;
 
-  // Uma avaliação pertence a UM jogo
+  
   @ManyToOne(() => Game, (game) => game.assessments, {
-    nullable: false, // Uma avaliação DEVE ter um jogo
+    nullable: false, 
   })
-  @JoinColumn({ name: 'gameId' }) // A coluna que armazena a FK será 'gameId'
+  @JoinColumn({ name: 'gameId' }) 
   game: Game;
 
-  // --- DATAS E AUDITORIA ---
+
 
   @CreateDateColumn()
   createdAt: Date;

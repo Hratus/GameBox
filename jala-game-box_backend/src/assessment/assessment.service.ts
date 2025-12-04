@@ -15,7 +15,7 @@ export class AssessmentService {
     private assessmentRepository: Repository<Assessment>,
     @InjectRepository(Game)
     private gameRepository: Repository<Game>,
-    private dataSource: DataSource, // Injetar o DataSource para Transações
+    private dataSource: DataSource, 
   ) {}
 
   async createAssessment(
@@ -40,7 +40,7 @@ export class AssessmentService {
     });
 
     if (existingAssessment) {
-      // podemos colocar para atualizar o comentario
+    
       throw new BadRequestException('Usuário já avaliou este jogo.');
     }
 
@@ -56,7 +56,7 @@ export class AssessmentService {
       await transactionalEntityManager.save(newAssessment);
     });
 
-    // Como retornamos dentro da transação, fazemos um novo find para retornar a avaliação completa
+   
     return this.assessmentRepository.findOne({
       where: { user: { id: userId }, game: { id: gameId } },
       relations: ['user', 'game'],
