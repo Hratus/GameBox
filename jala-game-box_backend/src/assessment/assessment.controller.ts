@@ -1,4 +1,4 @@
-// assessment/assessment.controller.ts
+
 
 import { Controller, Post, Body, Req, UseGuards, UnauthorizedException } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard'; // Ou o caminho para o seu próprio JWT Guard
