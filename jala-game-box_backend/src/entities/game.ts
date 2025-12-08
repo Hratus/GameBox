@@ -8,8 +8,10 @@ import {
   UpdateDateColumn,
   CreateDateColumn,
   OneToMany,
+  ManyToOne,
 } from 'typeorm';
 import { Assessment } from './assessment';
+import {Catalogo} from "./catalogue";
 
 @Entity()
 export class Game{
@@ -20,34 +22,45 @@ export class Game{
   @Column()
   name: string;
 
-  @Column()
+  @Column({default: 'Sem sinopse definida'})
   sinopse: string;
 
-  @Column()
+  @Column({ default: '' })
   background_image: string;
 
-  @Column({ type: 'numeric', precision: 3, scale: 1 }) // Exemplo: 4.7
+  @Column({ type: 'numeric', precision: 3, scale: 1, default: 0 }) //
     media: number;
 
-  @Column()
+  @Column({ type: 'date', nullable: true }) // Mudado para 'date'
   data_lancamento: string;
 
-  @Column()
+  @Column({ default: 'Desconhecida' })
   desenvolvedora: string;
 
-  @Column({type: 'enum',
+  @Column({
+    type: 'enum',
     enum: Genero,
-    default: Genero.ACAO
+    default: Genero.ACAO,
   })
   genero: Genero;
 
-  @Column({type: 'enum',
-    enum: Plataformas
+  @Column({
+    type: 'enum',
+    enum: Plataformas,
+    array: true, // Permite múltiplas plataformas
+    default: []
   })
-  plataforma: Plataformas;
+  plataformas: Plataformas[];
+
+  //// RELACIONAMENTOS
 
   @OneToMany(() => Assessment, (assessment) => assessment.game)
   assessments: Assessment[];
+
+
+  //liga jogo a catalogo
+  @ManyToOne(() => Catalogo, (catalogo) => catalogo.jogos, { nullable: true })
+  catalogo: Catalogo;
 
   @CreateDateColumn()
   createdAt: Date;

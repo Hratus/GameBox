@@ -4,6 +4,7 @@ import { ConfigModule } from '@nestjs/config';
 import { User } from 'src/entities/user';
 import { Game } from 'src/entities/game';
 import { Assessment } from 'src/entities/assessment';
+import {Catalogo} from "../entities/catalogue";
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { Assessment } from 'src/entities/assessment';
       username: process.env.DB_USERNAME!,
       password: process.env.DB_PASSWORD!,
       database: process.env.DB_DATABASE!,
-      entities: [User,Game ,Assessment],
+      entities: [User,Game ,Assessment,Catalogo],
       synchronize: true,
     }),
   ],

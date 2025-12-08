@@ -1,8 +1,18 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsString } from "class-validator";
+import {
+    IsEnum,
+    IsNotEmpty,
+    IsNumber,
+    IsString,
+    IsOptional,
+    IsArray,
+    IsDateString,
+    Min,
+    Max, IsUrl
+} from "class-validator";
 import { Genero } from "src/GearBox/EnumGeneros";
 import { Plataformas } from "src/GearBox/EnumPlataformas";
 
-export class CreateGameDto{
+export class CreateGameDto {
     @IsNotEmpty()
     @IsString()
     name: string;
@@ -12,27 +22,39 @@ export class CreateGameDto{
     sinopse: string;
 
     @IsNotEmpty()
-    @IsString()
+    @IsUrl()
     background_image: string;
-    
+
     @IsNotEmpty()
-    @IsNumber()  
+    @IsNumber()
+    @Min(0)
+    @Max(5)
     media: number;
-    
+
     @IsNotEmpty()
-    @IsString() 
+    @IsDateString()
     data_lancamento: string;
 
     @IsNotEmpty()
     @IsString()
     desenvolvedora: string;
-    
-    @IsEnum(Genero, { message:
-         'ACAO, RPG, AVENTURA, FPS, INDIE, MULTIPLAYER, PLATAFORMA, HORROR, LUTA, CORRIDA, NARRATIVA, ESPORTES' })  
+
+    @IsEnum(Genero, {
+        message: 'Gênero inválido. Opções: ACAO, RPG, ...'
+    })
     genero: Genero;
 
-    @IsEnum(Plataformas,{message:'PS5, PC, XBOX, SBOXS, PS4' })
-    plataforma: Plataformas;
+
+    @IsNotEmpty()
+    @IsArray() // Valida que é uma lista
+    @IsEnum(Plataformas, {
+        each: true,
+        message: 'Plataforma inválida. Opções: PS5, PC, XBOX...'
+    })
+    plataformas: Plataformas[];
 
 
+    @IsOptional()
+    @IsNumber()
+    catalogoId?: number;
 }
