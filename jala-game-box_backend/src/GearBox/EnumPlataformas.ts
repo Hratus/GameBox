@@ -1,8 +1,8 @@
 export enum Plataformas{
-    PS5 = "Playstation 5",
+    PS5 = "PS5",
     PC = "PC",
-    XBOX = "Xbox Series X",
-    XBOXS = "Xbox Series S",
-    PS4 = "Playstation 4"
+    XBOX = "XBOX",
+    XBOXS = "XBOXS",
+    PS4 = "PS4"
     
 }

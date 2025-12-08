@@ -12,6 +12,7 @@ export class CatalogueController {
         return await this.catalogoService.create(createCatalogoDto);
     }
 
+
     @Get()
     async showAll(){
         return await this.catalogoService.findAll();

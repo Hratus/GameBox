@@ -21,7 +21,18 @@ export class CatalogueService {
         return await this.catalogoRepository.find();
     }
 
+    async listarCatalogosComJogos() {
+        return await this.catalogoRepository.find({
 
+            relations: {
+                jogos: true,
+            },
+
+            order: {
+                titulo: 'ASC',
+            },
+        });
+    }
 
 
 

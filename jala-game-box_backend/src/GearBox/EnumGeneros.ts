@@ -1,15 +1,15 @@
 export enum Genero{
-ACAO = "Ação",
+ACAO = "ACAO",
 RPG = "RPG",
-AVENTURA = "Aventura",
+AVENTURA = "AVENTURA",
 FPS = "FPS",
-INDIE = "Indie",
-MULTIPLAYER = "Multiplayer",
-PLATAFORMA = "Plataforma",
-HORROR = "Horror",
-LUTA = "Luta",
-CORRIDA = "Corrida",
-NARRATIVA = "Narrativa",
-ESPORTES = "Esportes"
+INDIE = "INDIE",
+MULTIPLAYER = "MULTIPLAYER",
+PLATAFORMA = "PLATAFORMA",
+HORROR = "HORROR",
+LUTA = "LUTA",
+CORRIDA = "CORRIDA",
+NARRATIVA = "NARRATIVA",
+ESPORTES = "ESPORTES"
 
 }
