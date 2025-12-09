@@ -3,8 +3,8 @@ import {
     Controller,
     Delete, FileTypeValidator,
     Get,
-    MaxFileSizeValidator,
-    ParseFilePipe,
+    MaxFileSizeValidator, Param,
+    ParseFilePipe, ParseIntPipe, Patch,
     Post,
     UploadedFile,
     UseInterceptors
@@ -12,6 +12,7 @@ import {
 import { GameService } from './game.service';
 import { CreateGameDto } from './dto/CreateGameDto';
 import {FileInterceptor} from "@nestjs/platform-express";
+import {UpdateGameDto} from "./dto/UpdateGameDto";
 
 @Controller('/game')
 export class GameController {
@@ -25,14 +26,14 @@ export class GameController {
     async createNewGame(@Body() body: CreateGameDto){
         return await this.gameService.createGame(body);
     }
-    ///Esse é o do upload
+    ///Esse é o do upload das imagens
     @Post('upload')
     @UseInterceptors(FileInterceptor('file'))
     async uploadImage(
         @UploadedFile(
             new ParseFilePipe({
                 validators: [
-                    new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }),
+                    new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }), // 5mb
                     new FileTypeValidator({ fileType: '.(png|jpeg|jpg)' }),
                 ],
             }),
@@ -45,6 +46,14 @@ export class GameController {
     @Get('images')
     async getAllImages() {
         return await this.gameService.listAllImages();
+    }
+    //atualiza o jogo
+    @Patch(':id')
+    async updateGame(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() body: UpdateGameDto
+    ) {
+        return await this.gameService.update(id, body);
     }
 
 

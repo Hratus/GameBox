@@ -33,9 +33,6 @@ export class CatalogueService {
         });
     }
 
-
-
-
     //novo- precisa ser em cascade com game
     async deletarTudo() {
 

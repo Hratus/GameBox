@@ -1,4 +1,4 @@
-import {BadRequestException, HttpException, HttpStatus, Injectable} from '@nestjs/common';
+import {BadRequestException, HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Game } from 'src/entities/game';
 import { Repository } from 'typeorm';
@@ -6,6 +6,7 @@ import { CreateGameDto } from './dto/CreateGameDto';
 import { Catalogo } from '../entities/catalogue';
 import {createClient, SupabaseClient} from "@supabase/supabase-js";
 import 'multer';
+import {UpdateGameDto} from "./dto/UpdateGameDto";
 @Injectable()
 export class GameService {
     private supabase: SupabaseClient;
@@ -124,7 +125,21 @@ export class GameService {
 
         return fileUrls;
     }
+    //pega pelo id e atualiza
+    async update(id: number, updateGameDto: UpdateGameDto) {
+        // Busca o jogo no banco
+        const game = await this.gameRepository.findOne({ where: { id } });
 
+        if (!game) {
+            throw new NotFoundException(`Jogo com ID ${id} não encontrado`);
+        }
+
+        //oq nao foi alterado mantem o valor
+        this.gameRepository.merge(game, updateGameDto);
+
+
+        return await this.gameRepository.save(game);
+    }
 
 
 
