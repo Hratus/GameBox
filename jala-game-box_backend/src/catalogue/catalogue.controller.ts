@@ -1,4 +1,4 @@
-import {Body, Controller, Get, Post} from '@nestjs/common';
+import {Body, Controller, Delete, Get, Param, Post} from '@nestjs/common';
 import {GameService} from "../game/game.service";
 import {CatalogueService} from "./catalogue.service";
 import {CreateCatalogoDto} from "./dto/CreateCatalogoDto";
@@ -16,6 +16,11 @@ export class CatalogueController {
     @Get()
     async showAll(){
         return await this.catalogoService.findAll();
+    }
+    //precisa ser em cascade com game
+    @Delete()
+    async deleteAll() {
+        return await this.catalogoService.deletarTudo();
     }
 
 }

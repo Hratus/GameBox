@@ -1,6 +1,17 @@
-import { Body, Controller, Delete, Get, Post } from '@nestjs/common';
+import {
+    Body,
+    Controller,
+    Delete, FileTypeValidator,
+    Get,
+    MaxFileSizeValidator,
+    ParseFilePipe,
+    Post,
+    UploadedFile,
+    UseInterceptors
+} from '@nestjs/common';
 import { GameService } from './game.service';
 import { CreateGameDto } from './dto/CreateGameDto';
+import {FileInterceptor} from "@nestjs/platform-express";
 
 @Controller('/game')
 export class GameController {
@@ -14,6 +25,24 @@ export class GameController {
     async createNewGame(@Body() body: CreateGameDto){
         return await this.gameService.createGame(body);
     }
+    ///Esse é o do upload
+    @Post('upload')
+    @UseInterceptors(FileInterceptor('file'))
+    async uploadImage(
+        @UploadedFile(
+            new ParseFilePipe({
+                validators: [
+                    new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }),
+                    new FileTypeValidator({ fileType: '.(png|jpeg|jpg)' }),
+                ],
+            }),
+        )
+        file: Express.Multer.File,
+    ) {
+        return this.gameService.uploadImage(file);
+    }
+
+
 
     @Delete()
     async deletGames(){

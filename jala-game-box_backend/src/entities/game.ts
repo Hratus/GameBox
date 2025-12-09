@@ -40,9 +40,10 @@ export class Game{
   @Column({
     type: 'enum',
     enum: Genero,
-    default: Genero.ACAO,
+    array: true,
+    default: [],
   })
-  genero: Genero;
+  genero: Genero[];
 
   @Column({
     type: 'enum',

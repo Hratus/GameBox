@@ -38,11 +38,13 @@ export class CreateGameDto {
     @IsNotEmpty()
     @IsString()
     desenvolvedora: string;
-
+    @IsNotEmpty()
+    @IsArray()
     @IsEnum(Genero, {
+        each: true,
         message: 'Gênero inválido. Opções: ACAO, RPG, ...'
     })
-    genero: Genero;
+    genero: Genero[];
 
 
     @IsNotEmpty()

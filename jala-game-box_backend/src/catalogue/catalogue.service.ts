@@ -1,4 +1,4 @@
-import {Body, Injectable, Post} from '@nestjs/common';
+import {BadRequestException, Body, Injectable, Post} from '@nestjs/common';
 import {InjectRepository} from "@nestjs/typeorm";
 import {Repository} from "typeorm";
 import {Catalogo} from "../entities/catalogue";
@@ -17,7 +17,6 @@ export class CatalogueService {
     }
 
     async findAll() {
-        const catalogue = await this.catalogoRepository.find();
         return await this.catalogoRepository.find();
     }
 
@@ -34,6 +33,15 @@ export class CatalogueService {
         });
     }
 
+
+
+
+    //novo- precisa ser em cascade com game
+    async deletarTudo() {
+
+        // você deve ter configurado { onDelete: 'CASCADE' } lá na entidade Jogo (@ManyToOne).
+        return await this.catalogoRepository.clear();
+    }
 
 
 }
