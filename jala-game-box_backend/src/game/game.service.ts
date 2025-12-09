@@ -100,6 +100,32 @@ export class GameService {
     }
 
 
+    async listAllImages() {
+
+        const { data: files, error } = await this.supabase.storage
+            .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+            .list(''); // '' significa raiz da pasta
+
+        if (error) {
+            throw new BadRequestException('Erro ao listar imagens: ' + error.message);
+        }
+
+
+        const fileUrls = files.map((file) => {
+            const { data } = this.supabase.storage
+                .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+                .getPublicUrl(file.name);
+
+            return {
+                name: file.name,
+                url: data.publicUrl
+            };
+        });
+
+        return fileUrls;
+    }
+
+
 
 
 

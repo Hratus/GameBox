@@ -41,6 +41,11 @@ export class GameController {
     ) {
         return this.gameService.uploadImage(file);
     }
+    //pega todas as urls: basta por game/images
+    @Get('images')
+    async getAllImages() {
+        return await this.gameService.listAllImages();
+    }
 
 
 
