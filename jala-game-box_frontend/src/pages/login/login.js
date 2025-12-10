@@ -55,7 +55,7 @@ const GamePage = () => {
 
 
     return (
-        <body>
+        <div>
            
             <Navbar /> 
 
@@ -187,7 +187,7 @@ const GamePage = () => {
             </main>
 
             <Footer/>
-        </body>
+        </div>
     );
 };
 

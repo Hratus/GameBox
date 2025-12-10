@@ -24,7 +24,7 @@ const LoginModal = ({
 
         <form className="login-form">
           <label>Usuário</label>
-          <input type="text" placeholder="Email" />
+          <input type=" " placeholder="Email" />
 
           <label>Senha</label>
           <input type="password" placeholder="password" />

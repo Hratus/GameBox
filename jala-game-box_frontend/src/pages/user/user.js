@@ -12,10 +12,9 @@ import Navbar from "../../components/navbar/navbar";
 
 export default function UserProfile() {
   return (
-    <>
-      <header>
+    <div>
         <Navbar />
-      </header>
+      
       <main className="app-container">
         <section className="user-profile-header">
           <div className="user-profile-info">
@@ -137,6 +136,6 @@ export default function UserProfile() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
