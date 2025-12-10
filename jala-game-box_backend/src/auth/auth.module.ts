@@ -4,6 +4,8 @@ import { AuthController } from './auth.controller';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from 'src/entities/user';
 import { JwtModule } from '@nestjs/jwt';
+import {UserService} from "../user/user.service";
+import {UserModule} from "../user/user.module";
 
 @Module({
   imports: [
@@ -12,6 +14,7 @@ import { JwtModule } from '@nestjs/jwt';
       privateKey: process.env.JWT_SECRET_KEY,
       signOptions: { expiresIn: '30d' },
     }),
+    UserModule,
   ],
   providers: [AuthService],
   controllers: [AuthController],

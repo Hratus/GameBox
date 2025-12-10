@@ -1,5 +1,3 @@
-// assessment/assessment.service.ts
-
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource } from 'typeorm';
@@ -11,27 +9,24 @@ import { CreateAssessmentDto } from './dto/CreateAssessmentDto';
 @Injectable()
 export class AssessmentService {
   constructor(
-    @InjectRepository(Assessment)
-    private assessmentRepository: Repository<Assessment>,
-    @InjectRepository(Game)
-    private gameRepository: Repository<Game>,
-    private dataSource: DataSource, 
+      @InjectRepository(Assessment)
+      private assessmentRepository: Repository<Assessment>,
+      @InjectRepository(Game)
+      private gameRepository: Repository<Game>,
+      private dataSource: DataSource,
   ) {}
 
-  async createAssessment(
-    userId: number,
-    dto: CreateAssessmentDto,
-  ): Promise<Assessment | null> {
+  async createAssessment(userId: number, dto: CreateAssessmentDto): Promise<Assessment> {
     const { gameId, score, comment } = dto;
-    console.log(dto, "aqui e o dtooooooooooooooooo")
-    console.log('aqui e o idgame', gameId)
 
-    const gameExist = await this.gameRepository.findOne({
-        where: {id : gameId}
-    })
-    if (!gameExist) {
-      throw new BadRequestException('Jogo não encontrado por favor tente um novo jogo.');
+
+    const game = await this.gameRepository.findOne({ where: { id: gameId } });
+
+    if (!game) {
+      throw new BadRequestException('Jogo não encontrado.');
     }
+
+
     const existingAssessment = await this.assessmentRepository.findOne({
       where: {
         user: { id: userId },
@@ -40,27 +35,46 @@ export class AssessmentService {
     });
 
     if (existingAssessment) {
-    
-      throw new BadRequestException('Usuário já avaliou este jogo.');
+      throw new BadRequestException('Você já avaliou este jogo.');
     }
 
-    await this.dataSource.transaction(async (transactionalEntityManager) => {
-    
-      const newAssessment = transactionalEntityManager.create(Assessment, {
-        score: score,
-        comment: comment,
+
+    await this.dataSource.transaction(async (manager) => {
+
+
+      const newAssessment = manager.create(Assessment, {
+        score,
+        comment,
         user: { id: userId },
         game: { id: gameId },
       });
+      await manager.save(newAssessment);
 
-      await transactionalEntityManager.save(newAssessment);
+
+      const { avg } = await manager
+          .createQueryBuilder(Assessment, 'assessment')
+          .select('AVG(assessment.score)', 'avg')
+          .where('assessment.gameId = :gameId', { gameId })
+          .getRawOne();
+
+
+      const novaMedia = Number(avg).toFixed(1);
+
+      await manager.update(Game, gameId, {
+        media: parseFloat(novaMedia)
+      });
     });
 
-   
-    return this.assessmentRepository.findOne({
+    return await this.assessmentRepository.findOneOrFail({
       where: { user: { id: userId }, game: { id: gameId } },
       relations: ['user', 'game'],
     });
+
+
+
   }
-  
+
+  async returnAllAsssessment(){
+    return this.assessmentRepository.find();
+  }
 }
