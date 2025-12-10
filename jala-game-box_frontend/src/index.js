@@ -26,5 +26,4 @@ root.render(
   </React.StrictMode>
 );
 
-// Removendo a chamada reportWebVitals para simplificar
-// reportWebVitals();
+
