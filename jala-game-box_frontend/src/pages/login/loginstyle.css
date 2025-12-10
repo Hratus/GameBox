@@ -1,0 +1,603 @@
+/* ============================================================
+   A. RESET E BASE (Layout Global)
+   ============================================================ */
+
+/* Variáveis CSS */
+:root{
+    --bg-color: rgb(16, 15, 19);
+    --primary-color: rgb(0, 140, 255); /* Azul principal */
+    --secondary-color: rgb(0, 90, 200); /* Azul escuro para botões */
+    --text-color: #FFFFFF;
+    --text-color-light: #a0a0a0;
+}
+
+html {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    /* Altura mínima de 100% da viewport, mas permite crescer */
+    min-height: 100vh; 
+    height: auto; /* Permite que cresça com o conteúdo */
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background-color: var(--bg-color);
+    
+    /* Mantém o Flexbox para empurrar */
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================================================
+   B. HEADER / NAVBAR
+   ============================================================ */
+
+
+/* --- Perfil do Usuário --- */
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 20px;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #0055ff;
+    border: 1px solid var(--text-color-light);
+    cursor: pointer;
+}
+
+.profile-arrow {
+    font-size: 10px;
+    color: var(--text-color-light);
+    cursor: pointer;
+}
+
+
+
+
+nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0 60px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+nav a:hover {
+    color: var(--primary-color);
+}
+
+.social-icon {
+    height: 25px;
+}
+
+
+
+main {
+    flex: 1;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px;
+}
+
+.banner {
+    width: 100%;
+    padding: 120px 0 60px 0;
+    position: relative;
+
+    mask-image: linear-gradient(to top, black 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, black 90%, transparent 100%);
+    z-index: 1; 
+}
+
+.banner-content {
+    width: 80%;
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 60px;
+    position: relative;
+    margin-top: 80px;
+}
+
+.bg-behind {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translate(-50%);
+    width: 900px; 
+    height: 620px; 
+    background-image: url('./assets/fogueira.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -3;
+    filter: brightness(0.7);
+    opacity: 0.9;
+    box-shadow: 
+        inset 0 0 150px 90px var(--bg-color),
+        0 0 100px 1px rgba(0, 0, 0, 0.5); 
+    border-radius: 50%; 
+}
+
+/* --- Capa e Info do Jogo --- */
+.game-cover {
+    width: 220px;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.game-info {
+    max-width: 450px;
+    color: var(--text-color);
+    padding-top: 80px;
+}
+
+.game-title {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.game-desc {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tags span {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.rating-line {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stars {
+    font-size: 30px;
+    color: var(--primary-color);
+}
+
+.release-date {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.score {
+    background: green;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-left: auto;
+}
+
+/* ============================================================
+   E. CARD LATERAL DO USUÁRIO (Review Box)
+   ============================================================ */
+
+.review-box {
+    background: rgba(30,30,30,0.35);
+    padding: 15px;
+    border-radius: 10px;
+    width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-color);
+    text-align: center;
+    margin-top: 45px;
+    align-items: center;
+    transform: scale(0.9);
+}
+
+.review-box h3 {
+    margin: 0;
+    font-size: 14px;
+    position: relative;
+    padding-bottom: 6px;
+}
+
+.review-box h3::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 360%;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--primary-color);
+}
+
+.icon-review {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    filter: brightness(0) invert(1); 
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.like-dislike {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.stars-box {
+    font-size: 16px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-icon {
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+    filter: invert(1);
+}
+
+.user-name {
+    font-size: 12px;
+}
+
+.review-text {
+    width: 100%;
+    border: none;
+    padding: 5px;
+    border-radius: 6px;
+    font-size: 12px;
+    height: 80px; 
+}
+
+.send-btn {
+    padding: 6px;
+    border-radius: 6px;
+    border: none;
+    background: rgb(0,70,150);
+    color: var(--text-color);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* --- Like/Dislike Interativo --- */
+.like, .dislike {
+    cursor: pointer;
+    font-size: 20px;
+    transition: transform 0.1s, color 0.2s;
+}
+
+.like.ativo img,
+.dislike.ativo img {
+    filter: none; 
+    transform: scale(1.25);
+}
+
+/* --- Estrelas Interativas --- */
+.stars-box span {
+    cursor: pointer;
+    font-size: 25px;
+    transition: transform 0.1s;
+}
+
+.stars-box span.marcada {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* ============================================================
+   F. AVALIAÇÕES E LISTA (Reviews)
+   ============================================================ */
+
+.reviews-header {
+    width: 80%;
+    margin: 40px auto 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-color);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.reviews-header::after {
+    content:"";
+    position: absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background-color: var(--primary-color);
+    border-radius:2px;
+}
+
+.order select {
+    background: transparent;
+    color: var(--text-color);
+    border:none;
+    border-bottom: 2px solid var(--primary-color);
+    padding:5px;
+}
+
+select option {
+    background: rgb(10, 10, 15);
+    color: var(--text-color);
+}
+
+.reviews-list {
+    width: 80%;
+    margin: 20px auto 50px auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+}
+
+/* --- Item de Avaliação --- */
+.review-item {
+    background-color: rgb(20,20,20);
+    color: var(--text-color);
+    border-radius: 10px;
+    padding: 15px;
+    flex: 1 1 300px;
+    max-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.review-user-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color:#aaa;
+}
+
+.review-user-info {
+    flex: 1;
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.review-username-stars {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.review-username {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.review-stars {
+    color: var(--primary-color);
+    font-size:14px;
+}
+
+.review-date {
+    font-size:10px;
+    color:#aaa;
+}
+
+.review-status {
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:14px;
+    color:var(--text-color);
+    background-color: var(--primary-color);
+}
+
+.review-status.status-red {
+    background-color: rgb(150,0,50);
+}
+
+.review-body {
+    font-size:12px;
+    color:#ccc;
+    line-height:1.3;
+}
+
+/* ============================================================
+   G. MODAIS (Login e Registro)
+   ============================================================ */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+    display: none;       
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Card Base --- */
+.login-card, .register-card {
+    width: 320px; 
+    background: rgb(5, 5, 10);
+    border-radius: 14px; 
+    padding-bottom: 25px;
+    position: relative;
+    border: 2px solid var(--primary-color); 
+    box-shadow: 0 0 12px rgba(0, 140, 255, 0.35); 
+    animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* --- Header --- */
+.login-header, .register-header {
+    text-align: center;
+    padding: 20px 0 12px 0;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.login-header h2 {
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 22px;
+}
+
+.register-header h2 {
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px;
+}
+
+/* --- Formulário --- */
+.login-form, .register-form {
+    font-family: 'Press Start 2P', monospace;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    color: var(--text-color);
+}
+
+.login-form label {
+    font-size: 12px;
+}
+
+.register-form label {
+    font-size: 10px;
+}
+
+.login-form input, .register-form input {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    background: white;
+    color: black;
+    font-size: 13px;
+}
+
+/* --- Radio Buttons --- */
+.radio-group {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+
+.radio-group input {
+    margin-right: 5px;
+}
+
+.radio-group label {
+    font-size: 7.5px;
+}
+
+/* --- Botões de Ação --- */
+.login-btn, .register-btn {
+    margin-top: 10px;
+    background: var(--secondary-color);
+    color: var(--text-color);
+    padding: 12px;
+    font-size: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.login-btn:hover, .register-btn:hover {
+    background: rgb(0, 110, 230);
+}
+
+/* --- Texto de Links --- */
+.register-text, .login-text {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 8px;
+}
+
+.register-text a, .login-text a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* --- Botões de Fechar --- */
+.close-login, .close-register {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    font-size: 20px;
+    color: var(--text-color);
+    cursor: pointer;
+    opacity: 0.6;
+    transition: 0.2s;
+}
+
+.close-login:hover, .close-register:hover {
+    opacity: 1;
+}
+
+
+/* ============================================================
+   H. FOOTER (Rodapé no Final da Página)
+   ============================================================ */
+
+
+
+html {
+    border: 3px solid yellow;
+}
+body {
+    border: 3px solid red;
+}
+main {
+    
+    border: 3px solid green !important; 
+}
+footer {
+    border: 3px solid blue;
+}

@@ -7,17 +7,17 @@ export class GameController {
     constructor(private readonly gameService: GameService) {}
     @Get()
     async returnGames(){
-        return await this.gameService.ReturnAllGames;
+        return await this.gameService.returnAllGames();
     }
 
     @Post()
     async createNewGame(@Body() body: CreateGameDto){
-        return await this.gameService.CreateGame(body);
+        return await this.gameService.createGame(body);
     }
 
     @Delete()
     async deletGames(){
-        return await this.gameService.DeletAall();
+        return await this.gameService.deleteAll();
     }
 
 

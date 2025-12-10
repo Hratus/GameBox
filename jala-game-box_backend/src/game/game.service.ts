@@ -3,46 +3,65 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Game } from 'src/entities/game';
 import { Repository } from 'typeorm';
 import { CreateGameDto } from './dto/CreateGameDto';
+import { Catalogo } from '../entities/catalogue';
 
 @Injectable()
 export class GameService {
     constructor(
-        @InjectRepository(Game) private gameRepository: Repository<Game>,
-      ) {}
+        @InjectRepository(Game)
+        private gameRepository: Repository<Game>,
 
-      async ReturnAllGames(){
-        const returnGames = await this.gameRepository.find({order:{id: 'ASC'}});
-        return returnGames;
-      }
 
-      async CreateGame(data: CreateGameDto){
-        const gameExist = await this.gameRepository.findOne({where:[{name: data.name}],});
+        @InjectRepository(Catalogo)
+        private catalogoRepository: Repository<Catalogo>,
+    ) {}
 
-        if(gameExist){
-            throw new HttpException(
-                'Este jogo já Existe',
-                HttpStatus.BAD_REQUEST,
-                
-            );
+
+    async returnAllGames() {
+        return await this.gameRepository.find({
+            order: { id: 'ASC' },
+            relations: ['catalogo'],
+        });
+    }
+
+    //agora vincula ao catalogo
+    async createGame(data: CreateGameDto) {
+
+        const gameExist = await this.gameRepository.findOne({
+            where: { name: data.name },
+        });
+
+        if (gameExist) {
+            throw new HttpException('Este jogo já existe', HttpStatus.BAD_REQUEST);
         }
-        try{
-             const newGame = this.gameRepository.create({ ...data });
-              await this.gameRepository.save(newGame);
 
-                return newGame;
-        } catch(e){
+
+        const novoJogo = this.gameRepository.create({ ...data });
+
+
+        if (data.catalogoId) {
+            const catalogo = await this.catalogoRepository.findOneBy({ id: data.catalogoId });
+
+            if (!catalogo) {
+                throw new HttpException('Catálogo informado não existe', HttpStatus.NOT_FOUND);
+            }
+
+            novoJogo.catalogo = catalogo;
+        }
+
+
+        try {
+            return await this.gameRepository.save(novoJogo);
+        } catch (e) {
             console.error(e);
-        throw new HttpException(
-        `Erro ao cadastrar Jogo, tente novamente mais tarde.`,
-        HttpStatus.BAD_REQUEST,
-      );
+            throw new HttpException('Erro ao salvar jogo', HttpStatus.INTERNAL_SERVER_ERROR);
         }
-      }
+    }
 
-      async DeletAall(){
-        const deletGames = await this.gameRepository.clear();
-        return {message: "Todos os jogos foram deletados"};
-      }
+    async deleteAll() {
 
+        await this.gameRepository.clear();
+        return { message: "Todos os jogos foram deletados" };
+    }
 
 }
