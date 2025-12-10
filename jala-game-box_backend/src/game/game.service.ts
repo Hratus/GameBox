@@ -1,12 +1,15 @@
-import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
+import {BadRequestException, HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Game } from 'src/entities/game';
 import { Repository } from 'typeorm';
 import { CreateGameDto } from './dto/CreateGameDto';
 import { Catalogo } from '../entities/catalogue';
-
+import {createClient, SupabaseClient} from "@supabase/supabase-js";
+import 'multer';
+import {UpdateGameDto} from "./dto/UpdateGameDto";
 @Injectable()
 export class GameService {
+    private supabase: SupabaseClient;
     constructor(
         @InjectRepository(Game)
         private gameRepository: Repository<Game>,
@@ -14,7 +17,14 @@ export class GameService {
 
         @InjectRepository(Catalogo)
         private catalogoRepository: Repository<Catalogo>,
-    ) {}
+    ) {
+        this.supabase = createClient(
+            process.env.SUPABASE_URL ?? '',
+            process.env.SUPABASE_KEY ?? '',
+        );
+    }
+
+
 
 
     async returnAllGames() {
@@ -63,5 +73,75 @@ export class GameService {
         await this.gameRepository.clear();
         return { message: "Todos os jogos foram deletados" };
     }
+
+
+    //upload aquuiiiii
+    async uploadImage(file: Express.Multer.File) {
+
+        const fileName = `game-${Date.now()}-${file.originalname}`;
+
+
+        const { error } = await this.supabase.storage
+            .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+            .upload(fileName, file.buffer, {
+                contentType: file.mimetype,
+                upsert: false,
+            });
+
+        if (error) {
+            throw new BadRequestException('Erro ao fazer upload da imagem: ' + error.message);
+        }
+
+        //Pega a URL pública para retornar ao front-end
+        const { data } = this.supabase.storage
+            .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+            .getPublicUrl(fileName);
+
+        return { url: data.publicUrl };
+    }
+
+
+    async listAllImages() {
+
+        const { data: files, error } = await this.supabase.storage
+            .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+            .list(''); // '' significa raiz da pasta
+
+        if (error) {
+            throw new BadRequestException('Erro ao listar imagens: ' + error.message);
+        }
+
+
+        const fileUrls = files.map((file) => {
+            const { data } = this.supabase.storage
+                .from(process.env.SUPABASE_BUCKET ?? 'game-images')
+                .getPublicUrl(file.name);
+
+            return {
+                name: file.name,
+                url: data.publicUrl
+            };
+        });
+
+        return fileUrls;
+    }
+    //pega pelo id e atualiza
+    async update(id: number, updateGameDto: UpdateGameDto) {
+        // Busca o jogo no banco
+        const game = await this.gameRepository.findOne({ where: { id } });
+
+        if (!game) {
+            throw new NotFoundException(`Jogo com ID ${id} não encontrado`);
+        }
+
+        //oq nao foi alterado mantem o valor
+        this.gameRepository.merge(game, updateGameDto);
+
+
+        return await this.gameRepository.save(game);
+    }
+
+
+
 
 }

@@ -1,13 +1,12 @@
-// pages/GamePage.jsx (ou o nome original do arquivo)
+
 
 import React, { useState } from 'react';
 import './loginstyle.css'
 
-// Importa o NOVO componente que contém a Navbar e os Modais
+
 import Navbar from '../../components/navbar/navbar';
 import Footer from '../../components/footer';
 
-// Importações de Imagem para o CONTEÚDO da página
 import GameCover from './assets/Jogo.png'
 import ControleBlueIcon from './assets/controle-blue.png'
 import LikeBlueIcon from './assets/like-blue.png'
@@ -15,14 +14,14 @@ import UsuarioIcon from './assets/usuario.png'
 
 
 const GamePage = () => {
-    // ***** A LÓGICA DE MODAL FOI REMOVIDA DAQUI *****
+  
     
-    // Apenas estados de interação da página:
+    
     const [likeActive, setLikeActive] = useState(false);
     const [dislikeActive, setDislikeActive] = useState(false);
     const [userRating, setUserRating] = useState(0); 
     
-    // ... (Mantendo as funções de manipulação de Like/Dislike e Estrelas) ...
+   
     const handleLikeClick = () => {
         setLikeActive(true);
         setDislikeActive(false);
@@ -57,11 +56,11 @@ const GamePage = () => {
 
     return (
         <body>
-            {/* Usa o componente reutilizável */}
+           
             <Navbar /> 
 
             <main>
-                {/* ===== BANNER PRINCIPAL (Restante do Conteúdo da Página) ===== */}
+               
                 <section className="banner">
                     <div className="bg-behind"></div>
                     <div className="banner-content">
@@ -88,7 +87,7 @@ const GamePage = () => {
                             </div>
                         </div>
 
-                        {/* ===== CARD DE AVALIAÇÃO LATERAL ===== */}
+                      
                         <div className="review-box">
                             <h3>Avalie</h3>
                             <div className="like-dislike">
@@ -113,7 +112,7 @@ const GamePage = () => {
                     </div>
                 </section>
 
-                {/* ===== CABEÇALHO E LISTA DE AVALIAÇÕES ===== */}
+               
                 <section className="reviews-header">
                     <h2>Avaliações</h2>
                     <div className="order">
@@ -127,7 +126,7 @@ const GamePage = () => {
                 </section>
 
                 <section className="reviews-list">
-                    {/* ... (o JSX das avaliações permanece aqui) ... */}
+                   
                     <div className="review-item">
                         <div className="review-top">
                             <img src={UsuarioIcon} alt="Usuário" className="review-user-icon" />

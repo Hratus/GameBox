@@ -21,7 +21,7 @@ import { CatalogueModule } from './catalogue/catalogue.module'; // Importe apena
     AssessmentModule,
     CatalogueModule,
   ],
-  controllers: [AppController], // Removi o CatalogueController daqui
-  providers: [AppService],       // Removi o CatalogueService daqui
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

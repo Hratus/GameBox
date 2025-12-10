@@ -233,7 +233,6 @@ body{
 transition: scale 0.2s ease-in-out; 
 }
 
-/* REMOVIDO: .review-block:hover { scale: 1.05; } */
 
 .user-rating{
  display: flex;
