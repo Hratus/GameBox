@@ -580,24 +580,3 @@ select option {
 .close-login:hover, .close-register:hover {
     opacity: 1;
 }
-
-
-/* ============================================================
-   H. FOOTER (Rodapé no Final da Página)
-   ============================================================ */
-
-
-
-html {
-    border: 3px solid yellow;
-}
-body {
-    border: 3px solid red;
-}
-main {
-    
-    border: 3px solid green !important; 
-}
-footer {
-    border: 3px solid blue;
-}
