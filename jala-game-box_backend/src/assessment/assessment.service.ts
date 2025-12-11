@@ -77,4 +77,20 @@ export class AssessmentService {
   async returnAllAsssessment(){
     return this.assessmentRepository.find();
   }
+
+
+  async findAssessmentsByUserId(userId: number) {
+    const comments = await this.assessmentRepository.find({
+
+      where: {
+        user: { id: userId }
+      },
+
+      relations: ['game'],
+
+      order: { createdAt: 'DESC' }
+    });
+
+    return comments;
+  }
 }
