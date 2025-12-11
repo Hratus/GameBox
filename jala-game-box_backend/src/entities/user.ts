@@ -5,19 +5,20 @@ import {
   DeleteDateColumn,
   UpdateDateColumn,
   CreateDateColumn,
-  BeforeInsert,
-  BeforeUpdate,
   OneToMany,
 } from 'typeorm';
-import { hashSync } from 'bcryptjs';
 import { Assessment } from './assessment';
+
 @Entity()
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ unique: true }) // Adicionei unique para evitar nomes duplicados
   username: string;
+
+  @Column({ unique: true }) // Login geralmente precisa de email único
+  email: string;
 
   @Column()
   password: string;
@@ -37,16 +38,14 @@ export class User {
   @Column()
   age: number;
 
-  @BeforeInsert()
-  @BeforeUpdate()
-  hashPassword() {
-    if (typeof this.password === 'string' && this.password.trim() !== '') {
-      this.password = hashSync(this.password, 10);
-    }
-  }
 
-  @OneToMany(() => Assessment, (assessment) => assessment.game)
+  // A avaliação pertence ao User
+  @OneToMany(() => Assessment, (assessment) => assessment.user)
   assessments: Assessment[];
+
+  // --- REMOVIDO O HASH AUTOMÁTICO ---
+  // Removemos o @BeforeInsert/hashPassword para evitar conflito
+  // com o AuthService que já faz isso.
 
   @CreateDateColumn()
   createdAt: Date;

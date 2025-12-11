@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {Body, Controller, Delete, Get, Param, Post} from '@nestjs/common';
 import { UserService } from './user.service';
 import { CreateUserDto } from './dto/CreateUserDto';
 
@@ -13,4 +13,10 @@ export class UserController {
   async criarUser(@Body() body: CreateUserDto) {
     return await this.userService.CreateUser(body);
   }
+
+  @Delete()
+  async deleteUsers() {
+    return await this.userService.deleteAllUsers();
+  }
+
 }

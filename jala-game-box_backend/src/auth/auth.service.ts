@@ -1,62 +1,69 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { AuthDto } from './dto/create-auth.dto';
-import { User } from 'src/entities/user';
+import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import * as bcrypt from 'bcryptjs';
+import { User } from 'src/entities/user';
+import { CreateUserDto } from '../user/dto/CreateUserDto';
+import { SignInDto } from './dto/SignInDto';
+
+
+import { UserService } from '../user/user.service';
 
 @Injectable()
 export class AuthService {
   constructor(
-    @InjectRepository(User)
-    private readonly userRespository: Repository<User>,
-    private jwtService: JwtService,
-  ) {}
+      @InjectRepository(User)
+      private readonly userRepository: Repository<User>,
+      private jwtService: JwtService,
+      private usersService: UserService,
+  ) {
+  }
 
-  async signIn(authDto: AuthDto): Promise<{
-    token: string;
-  }> {
+  // - LOGIN (SIGN IN)
+  async signIn(signInDto: SignInDto): Promise<{ token: string }> {
     try {
-      console.log('chegou aqui');
-      const user = await this.userRespository.findOne({
+      const user = await this.userRepository.findOne({
         where: {
-          username: authDto.username,
+          username: signInDto.username,
         },
       });
 
-      if(!user) {
-        throw new UnauthorizedException('O usuário nao existe!');
+
+      if (!user) {
+        throw new UnauthorizedException('Usuário ou senha incorretos');
       }
 
-      const passwordMatch = await bcrypt.compare(authDto.password, user.password);
 
-      if(!passwordMatch) {
-        throw new UnauthorizedException('Senha incorreta');
+      const passwordMatch = await bcrypt.compare(signInDto.password, user.password);
+
+      if (!passwordMatch) {
+        throw new UnauthorizedException('Usuário ou senha incorretos');
       }
 
-      const payload = {
-        sub: user.id,
-      };
+
+      const payload = {sub: user.id, username: user.username};
 
       const token = this.jwtService.sign(payload, {
         secret: process.env.JWT_SECRET_KEY,
         expiresIn: '30m',
       });
-      return {
-        token,
-      };
+
+      return {token};
+
     } catch (error) {
       if (error instanceof UnauthorizedException) {
         throw error;
       }
 
-      const errorMessage: string =
-        error instanceof Error
-          ? error.message
-          : 'Ocorreu um erro desconhecido no servidor.';
-
-      throw new UnauthorizedException(errorMessage, 'o erro é aqui');
+      console.error(error);
+      throw new UnauthorizedException('Erro ao realizar login');
     }
+  }
+
+
+  async signUp(createUserDto: CreateUserDto) {
+
+    return this.usersService.CreateUser(createUserDto);
   }
 }

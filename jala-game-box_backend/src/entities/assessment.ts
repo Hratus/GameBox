@@ -29,7 +29,8 @@ export class Assessment {
 
   
   @ManyToOne(() => User, (user) => user.assessments, {
-    nullable: false, 
+    nullable: false,
+    onDelete: 'CASCADE'
   })
   @JoinColumn({ name: 'userId' })
   user: User;
