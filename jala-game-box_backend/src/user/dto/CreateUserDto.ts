@@ -23,13 +23,6 @@ export class CreateUserDto {
 
   @IsNotEmpty()
   @IsString()
-  nickname: string;
+  discord: string;
 
-  @IsNotEmpty()
-  @IsString()
-  tag: string;
-
-  @IsNotEmpty()
-  @IsNumber()
-  age: number;
 }
