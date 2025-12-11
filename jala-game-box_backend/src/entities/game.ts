@@ -31,7 +31,7 @@ export class Game{
   @Column({ type: 'numeric', precision: 3, scale: 1, default: 0 }) //
     media: number;
 
-  @Column({ type: 'date', nullable: true }) // Mudado para 'date'
+  @Column({ type: 'date', nullable: true }) // para 'date'
   data_lancamento: string;
 
   @Column({ default: 'Desconhecida' })
@@ -53,7 +53,7 @@ export class Game{
   })
   plataformas: Plataformas[];
 
-  //// RELACIONAMENTOS
+  // RELACIONAMENTOS
 
   @OneToMany(() => Assessment, (assessment) => assessment.game)
   assessments: Assessment[];

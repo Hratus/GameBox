@@ -6,7 +6,7 @@ import {
   Body,
   Req,
   UseGuards,
-  UnauthorizedException, Get
+  UnauthorizedException, Get, Param
 } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { AssessmentService } from './assessment.service';
@@ -46,5 +46,11 @@ export class AssessmentController {
   @Get()
   async findAll() {
     return await this.assessmentService.returnAllAsssessment();
+  }
+
+  @Get('user/:id')
+  async getCommentsByUser(@Param('id') id: string) {
+
+    return await this.assessmentService.findAssessmentsByUserId(+id);
   }
 }
