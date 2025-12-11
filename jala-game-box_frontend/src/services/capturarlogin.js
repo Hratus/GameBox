@@ -12,7 +12,7 @@ export const capturaLogin = async (username, password) => {
 
   try {
     console.log('Tentando logar com:', { username, password })
-    const result = await api.post("auth", { username, password });
+    const result = await api.post("auth/login", { username, password });
 
     toast.success(`Login realizado com sucesso!`);
     console.log(result)

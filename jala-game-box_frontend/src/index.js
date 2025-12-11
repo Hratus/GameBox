@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import GamePage from "./pages/login/login";
-import GameboxPage from "./pages/hub/hub";
+
 import UserProfilePage from "./pages/user/user";
 import JalaGameboxHome from "./pages/homepage/jalaHomePage";
 import { AuthProvider } from "./context/auth";
@@ -16,7 +16,7 @@ root.render(
     <BrowserRouter>
       <AuthProvider>
         <Routes>
-          <Route path="/" element={<GameboxPage />} />
+         
           <Route path="/quarry" element={<GamePage />} />
           <Route
         path="/user"
@@ -27,7 +27,7 @@ root.render(
           </PrivateRoute>
         }
       />
-          <Route path="/jala" element={<JalaGameboxHome />} />
+          <Route path="/" element={<JalaGameboxHome />} />
         </Routes>
       </AuthProvider>
     </BrowserRouter>
