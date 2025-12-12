@@ -93,4 +93,15 @@ export class AssessmentService {
 
     return comments;
   }
+  async findAssessmentsByGameId(gameId: number) {
+    const assessments = await this.assessmentRepository.find({
+      where: {
+        game: { id: gameId },
+      },
+    relations: ['user', 'game'],
+    });
+    console.log(assessments)
+
+    return assessments;
+  }
 }

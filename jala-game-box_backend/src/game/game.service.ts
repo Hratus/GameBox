@@ -125,23 +125,34 @@ export class GameService {
 
         return fileUrls;
     }
-    //pega pelo id e atualiza
+    
     async update(id: number, updateGameDto: UpdateGameDto) {
-        // Busca o jogo no banco
+        
         const game = await this.gameRepository.findOne({ where: { id } });
 
         if (!game) {
             throw new NotFoundException(`Jogo com ID ${id} não encontrado`);
         }
 
-        //oq nao foi alterado mantem o valor
+      
         this.gameRepository.merge(game, updateGameDto);
 
 
         return await this.gameRepository.save(game);
     }
 
+async findGameById(id: number): Promise<Game> {
+        const game = await this.gameRepository.findOne({
+            where: { id },
+            relations: ['catalogo'], 
+        });
 
+        if (!game) {
+            throw new NotFoundException(`Jogo com ID ${id} não encontrado.`);
+        }
+
+        return game;
+    }
 
 
 }

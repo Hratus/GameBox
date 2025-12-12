@@ -21,7 +21,7 @@ export class AuthService {
   }
 
   // - LOGIN (SIGN IN)
-  async signIn(signInDto: SignInDto): Promise<{ token: string }> {
+  async signIn(signInDto: SignInDto): Promise<{ token: string, user:{} }> {
     try {
       const user = await this.userRepository.findOne({
         where: {
@@ -49,7 +49,7 @@ export class AuthService {
         expiresIn: '30m',
       });
 
-      return {token};
+      return {token, user};
 
     } catch (error) {
       if (error instanceof UnauthorizedException) {

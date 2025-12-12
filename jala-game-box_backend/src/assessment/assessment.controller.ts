@@ -1,24 +1,24 @@
-
-
 import {
   Controller,
   Post,
   Body,
   Req,
   UseGuards,
-  UnauthorizedException, Get, Param
+  UnauthorizedException,
+  Get,
+  Param,
+  ParseIntPipe // Adicionado para garantir que o ID é um número
 } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { AssessmentService } from './assessment.service';
 import { CreateAssessmentDto } from './dto/CreateAssessmentDto';
-import { Request } from 'express'; // Importante para tipagem
+import { Request } from 'express';
 
 
 interface RequestWithUser extends Request {
   user: {
     id: number;
     email: string;
-
   }
 }
 
@@ -29,12 +29,10 @@ export class AssessmentController {
   @UseGuards(AuthGuard)
   @Post()
   async create(
-      @Body() createAssessmentDto: CreateAssessmentDto,
-      @Req() req: RequestWithUser,
+    @Body() createAssessmentDto: CreateAssessmentDto,
+    @Req() req: RequestWithUser,
   ) {
-
     const userId = req.user.id;
-
     console.log('User ID extraído do Token:', userId);
 
     return await this.assessmentService.createAssessment(
@@ -49,8 +47,15 @@ export class AssessmentController {
   }
 
   @Get('user/:id')
-  async getCommentsByUser(@Param('id') id: string) {
+  async getCommentsByUser(@Param('id', ParseIntPipe) id: number) {
+    return await this.assessmentService.findAssessmentsByUserId(id);
+  }
 
-    return await this.assessmentService.findAssessmentsByUserId(+id);
+  // 💡 NOVA ROTA: Buscar avaliações pelo ID do Jogo
+  @Get('/:gameId')
+  
+  async getAssessmentsByGame(@Param('gameId', ParseIntPipe) gameId: number) {
+    console.log('Buscando avaliações para Game ID:', gameId);
+    return await this.assessmentService.findAssessmentsByGameId(gameId);
   }
 }

@@ -3,6 +3,7 @@ import {
     Controller,
     Delete, FileTypeValidator,
     Get,
+    HttpStatus,
     MaxFileSizeValidator, Param,
     ParseFilePipe, ParseIntPipe, Patch,
     Post,
@@ -47,7 +48,14 @@ export class GameController {
     async getAllImages() {
         return await this.gameService.listAllImages();
     }
-    //atualiza o jogo
+
+    @Get(":id")
+    async getGameById(
+        @Param('id', ParseIntPipe) id: number
+    ){
+        return this.gameService.findGameById(id)
+    }
+   
     @Patch(':id')
     async updateGame(
         @Param('id', ParseIntPipe) id: number,
