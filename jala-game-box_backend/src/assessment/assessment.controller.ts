@@ -7,7 +7,7 @@ import {
   UnauthorizedException,
   Get,
   Param,
-  ParseIntPipe // Adicionado para garantir que o ID é um número
+  ParseIntPipe, Query // Adicionado para garantir que o ID é um número
 } from '@nestjs/common';
 import { AuthGuard } from 'src/auth/auth.guard';
 import { AssessmentService } from './assessment.service';
@@ -58,4 +58,15 @@ export class AssessmentController {
     console.log('Buscando avaliações para Game ID:', gameId);
     return await this.assessmentService.findAssessmentsByGameId(gameId);
   }
+  //rota de ordenação
+  // melhores {GameId}?sort=melhores
+  //piores {id}?sort=piores
+  @Get('orderby/:gameId')
+  async getAssessmentsbyRate(
+      @Param('gameId', ParseIntPipe) gameId: number,
+      @Query('sort') sort: string
+  ) {
+    return await this.assessmentService.ordenarPor(gameId, sort);
+  }
+
 }

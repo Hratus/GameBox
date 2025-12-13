@@ -78,7 +78,7 @@ const JalaGameboxHome = () => {
                         <> 
                             <div 
                                 className="imagem-destaque" 
-                                onClick={() => handleGameClick(highlightedGame.id)} // 🛑 AÇÃO DE CLIQUE
+                                onClick={() => handleGameClick(highlightedGame.id)} //  AÇÃO DE CLIQUE
                             >
                               
                                 <img

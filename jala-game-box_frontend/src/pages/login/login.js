@@ -334,7 +334,12 @@ const GamePage = () => {
         {!isLoading && gameData && (
           <>
             <section className="banner">
-              <div className="bg-behind"></div>
+              <div
+                  className="bg-behind"
+                  style={{
+                    backgroundImage: `url(${background_image || GameCover})`
+                  }}
+              ></div>
               <div className="banner-content">
                 <img
                   src={background_image || GameCover}

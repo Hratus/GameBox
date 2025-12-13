@@ -1,6 +1,6 @@
 import {BadRequestException, Body, Injectable, Post} from '@nestjs/common';
 import {InjectRepository} from "@nestjs/typeorm";
-import {Repository} from "typeorm";
+import {ILike, Repository} from "typeorm";
 import {Catalogo} from "../entities/catalogue";
 import {CreateGameDto} from "../game/dto/CreateGameDto";
 import {CreateCatalogoDto} from "./dto/CreateCatalogoDto";
@@ -20,17 +20,25 @@ export class CatalogueService {
         return await this.catalogoRepository.find();
     }
 
-    async listarCatalogosComJogos() {
-        return await this.catalogoRepository.find({
+    //so chamar todos de titulo
+    async listarJogosPorTitulo(titulo: string) {
+
+        const catalogo = await this.catalogoRepository.findOne({
+            where: {
+                titulo: titulo,
+            },
 
             relations: {
                 jogos: true,
             },
 
-            order: {
-                titulo: 'ASC',
-            },
         });
+        if (!catalogo) {
+            // Você pode retornar null ou lançar um erro, depende da sua regra
+            throw new Error('Catálogo não encontrado');
+        }
+
+        return catalogo;
     }
 
     //novo- precisa ser em cascade com game
@@ -39,6 +47,10 @@ export class CatalogueService {
         // você deve ter configurado { onDelete: 'CASCADE' } lá na entidade Jogo (@ManyToOne).
         return await this.catalogoRepository.clear();
     }
+
+
+
+
 
 
 }
