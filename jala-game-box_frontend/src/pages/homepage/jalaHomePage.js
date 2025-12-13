@@ -161,9 +161,9 @@ const JalaGameboxHome = () => {
                         </div>
                     </div>
 
-                    {/* RENDERIZAÇÃO CONDICIONAL DA LISTA - Removendo a div.loading-state */}
+                    
                     {error ? (
-                        <div className="error-state">{error}</div> // Erro exibido INLINE
+                        <div className="error-state">{error}</div> 
                     ) : gameList.length === 0 ? (
                         <div className="empty-state">Nenhum jogo encontrado.</div>
                     ) : (
@@ -172,7 +172,7 @@ const JalaGameboxHome = () => {
                                 <div 
                                     key={game.id} 
                                     className="game-card"
-                                    onClick={() => handleGameClick(game.id)} // 🛑 AÇÃO DE CLIQUE
+                                    onClick={() => handleGameClick(game.id)}
                                 >
                                     <img
                                         src={game.background_image}

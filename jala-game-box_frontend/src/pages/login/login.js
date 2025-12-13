@@ -398,7 +398,7 @@ const GamePage = () => {
                       alt="Usuário"
                       className="user-icon"
                     />
-                    {/* Nome do usuário logado ou placeholder */}
+                   
                     <span className="user-name">
                       {resposta?.username || "Faça Login"}
                     </span>
@@ -410,12 +410,12 @@ const GamePage = () => {
                     }
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
-                    disabled={!token} // Desabilita se não estiver logado
+                    disabled={!token} 
                   ></textarea>
                   <button
                     className="send-btn"
                     onClick={handleSendAssessment}
-                    disabled={!token || isSending} // Desabilita se não estiver logado ou se estiver enviando
+                    disabled={!token || isSending} 
                   >
                     {isSending ? "ENVIANDO..." : "Enviar"}
                   </button>
@@ -478,7 +478,7 @@ const GamePage = () => {
 
       <Footer />
 
-      {/* RENDERIZAÇÃO DOS MODAIS (Login e Registro) */}
+      
       <LoginModal
         isOpen={isLoginOpen}
         onClose={handleCloseLogin}
