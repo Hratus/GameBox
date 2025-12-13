@@ -78,7 +78,7 @@ const GamePage = () => {
 
   const [isSending, setIsSending] = useState(false);
 
-  const { user, token } = useContext(Authcontext);
+  const { user, token, resposta } = useContext(Authcontext);
   const { showFeedback } = useFeedback();
 
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -400,7 +400,7 @@ const GamePage = () => {
                     />
                     {/* Nome do usuário logado ou placeholder */}
                     <span className="user-name">
-                      {user?.username || "Faça Login"}
+                      {resposta?.username || "Faça Login"}
                     </span>
                   </div>
                   <textarea
