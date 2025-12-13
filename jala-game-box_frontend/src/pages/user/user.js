@@ -46,7 +46,7 @@ export default function UserProfile() {
             <div className="user-details">
               
               <h1 className="user-profile-username">{resposta.username}</h1>
-              <p className="user-profile-id">{resposta.nickname}</p>
+              <p className="user-profile-id">{resposta.discord}</p>
             </div>
           </div>
           <button className="user-profile-edit-btn">EDITAR PERFIL</button>
