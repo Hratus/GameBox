@@ -88,7 +88,7 @@ const JalaGameboxHome = () => {
                                     height="450px"
                                 />
                                 <div className="game-overlay">
-                                    <h1>{highlightedGame.media !== "0.0" ? `${highlightedGame.media}%` : "Novo"}</h1>
+                                   
                                     <span className="score-badge"></span>
                                 </div>
 
