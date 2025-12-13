@@ -18,7 +18,7 @@
     transform: scale(1.05);
 }
 
-/* --- Search Bar --- */
+
 .search-bar {
     display: flex;
     align-items: center;
@@ -53,4 +53,41 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+
+@media screen and (max-width: 900px) {
+    .search-bar {
+      
+        margin-left: auto; 
+        width: 250px; 
+    }
+}
+
+
+@media screen and (max-width: 600px) {
+    .navbar {
+       
+        flex-wrap: wrap; 
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .logo-img {
+  
+        max-height: 70px; 
+    }
+    
+    .search-bar {
+       
+        width: 100%;
+        order: 3; 
+        margin: 0;
+        padding: 5px;
+    }
+    
+    .user-profile {
+    
+        margin-right: 0;
+    }
 }

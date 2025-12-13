@@ -217,3 +217,74 @@ main {
 
     color: #555;
 }
+
+
+
+
+@media screen and (max-width: 1024px) {
+    .user-games-grid {
+
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    .app-container {
+        padding: 0 20px;
+    }
+
+    .user-profile-header {
+
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    .user-profile-info {
+
+        flex-direction: row;
+    }
+
+    .user-profile-avatar-large {
+        width: 80px;
+        height: 80px;
+    }
+
+    .user-games-liked-section {
+        margin-top: 40px;
+    }
+
+    .user-games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .app-container {
+        padding: 0 10px;
+    }
+
+    .user-profile-avatar-large {
+
+        display: none;
+    }
+
+    .user-profile-info {
+
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .user-profile-username {
+        font-size: 1.5em;
+    }
+
+    .user-games-grid {
+        grid-template-columns: 1fr;
+    }
+}

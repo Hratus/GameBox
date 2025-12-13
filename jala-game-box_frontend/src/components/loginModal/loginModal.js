@@ -1,7 +1,7 @@
-// components/LoginModal.jsx
+import React, { useState, useContext } from "react";
 
-import React, { useContext, useState } from "react";
 import { Authcontext } from "../../context/auth";
+import { useFeedback } from "../../context/FeedbackContext";
 
 const LoginModal = ({
   isOpen,
@@ -9,96 +9,86 @@ const LoginModal = ({
   onSwitchToRegister,
   handleOverlayClick,
 }) => {
-  // 1. Gerenciamento de estado para os campos do formulário
-  const [username, setUsername] = useState("");
-  const [password, setpassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false); // Opcional: para desabilitar o botão durante o login
-  const {signIn} = useContext(Authcontext)
+  const [userName, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  const { signIn } = useContext(Authcontext);
+
+  const { showFeedback } = useFeedback();
+
   if (!isOpen) return null;
 
-  
   const handleSubmit = async (e) => {
-    
-    e.preventDefault(); 
-    
-  
-    if (isLoading) return; 
+    e.preventDefault();
 
-    
+    if (isLoading) return;
+
+    if (!userName || !password) {
+      showFeedback("Preencha o usuário e a senha.", "error");
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      
-      const result = await signIn(username, password);
-      
-      
-      if (result) {
-        
-        onClose(); 
-        
-       
-        console.log("Login successful, result:", result);
-      }
-      
+      await signIn(userName, password);
+
+      onClose();
+      showFeedback(`Bem-vindo, ${userName}!`, "success");
     } catch (error) {
-      console.error("Login failed in component:", error);
+      console.error("Falha ao fazer login:", error);
+
+      let errorMessage = "Erro ao tentar fazer login. Tente novamente.";
+
+      if (error.message) {
+        errorMessage = error.message;
+      }
+
+      showFeedback(errorMessage, "error");
     } finally {
-     
       setIsLoading(false);
     }
   };
 
   return (
     <div
-      id="overlay"
+      id="login-overlay"
       className="overlay"
       onClick={(e) => handleOverlayClick(e, onClose)}
       style={{ display: "flex" }}
     >
       <div className="login-card">
         <div className="login-header">
-          <h2>Login</h2>
+          <h2>LOGIN</h2>
         </div>
-        
-        {/* 4. Conecte a função handleSubmit ao evento onSubmit do form */}
         <form className="login-form" onSubmit={handleSubmit}>
-          
           <label>Usuário</label>
-          <input 
-            type="text" // Alterado para 'email' ou 'text' conforme o que você espera
-            placeholder="usuario" 
-            value={username} // Vincula o estado ao valor do input
-            onChange={(e) => setUsername(e.target.value)} // Atualiza o estado ao digitar
+          <input
+            type="text"
+            placeholder="nome de usuário"
+            value={userName}
+            onChange={(e) => setUserName(e.target.value)}
             required
           />
-
-          <label>password</label>
-          <input 
-            type="password" 
+          <label>Senha</label>
+          <input
+            type="password"
             placeholder="password"
-            value={password} // Vincula o estado ao valor do input
-            onChange={(e) => setpassword(e.target.value)} // Atualiza o estado ao digitar
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
             required
           />
-
-          {/* O botão agora é 'submit' e usa o estado 'isLoading' */}
-          <button 
-            type="submit" 
-            className="login-btn"
-            onClick={console.log(username, password)}
-            disabled={isLoading} // Desabilita o botão enquanto a requisição estiver ativa
-          >
+          <button type="submit" className="login-btn" disabled={isLoading}>
             {isLoading ? "CARREGANDO..." : "ENTRAR"}
           </button>
-
           <p className="register-text">
-            Não tem conta?
-            <a href="#" onClick={onSwitchToRegister}>
-              Registre-se
+            Não tem uma conta?
+            <a href="#" className="open-register" onClick={onSwitchToRegister}>
+              Registre-se!
             </a>
           </p>
         </form>
-
         <span className="close-login" onClick={onClose}>
           ✖
         </span>

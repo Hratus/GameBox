@@ -1,26 +1,29 @@
-
 import api from "../axiosconfig";
-import { toast } from "react-toastify";
-
-
-export const registerUser = async (username, password, firtName, lastName, email, discord ) => {
-    console.log('chamou')
-   if(!username || !password) {
-        toast.error(`Preencha todos os campos.`);
-        return
-      }
+export const registerUser = async (
+  username,
+  password,
+  firstName,
+  lastName,
+  email,
+  discord
+) => {
+  console.log("chamou");
 
   try {
-    console.log('Tentando logar com:', { username, password })
-    const result = await api.post("auth/register", { username, password, firtName, lastName, email, discord });
+    console.log("Tentando registrar com:", { username, password });
+    const result = await api.post("user", {
+      username,
+      password,
+      firstName,
+      lastName,
+      email,
+      discord,
+    });
 
-    toast.success(`Usuário registrado com sucesso!`);
-    console.log(result)
+    console.log("Registro bem-sucedido:", result);
     return result;
   } catch (e) {
-    toast.error(`Erro ao registrar usuario por favor tente novamente.!`);
-
-    console.error(e.message);
+    console.error("Erro no serviço de registro:", e.message);
     throw e;
   }
 };

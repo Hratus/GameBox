@@ -1,194 +1,499 @@
+import React, { useState, useEffect, useContext } from "react";
+import { useParams } from "react-router-dom";
+import { buscarJogoId } from "../../services/buscarJogoId";
+import { bsucaravaliacoes } from "../../services/buscarAvaliacoes";
+import { enviarAvaliacao } from "../../services/enviarAvalicao";
+import { Authcontext } from "../../context/auth";
+import LoginModal from "../../components/loginModal/loginModal";
+import RegisterModal from "../../components/registerModal/registerModal";
+import "./loginstyle.css";
 
+import Navbar from "../../components/navbar/navbar";
+import Footer from "../../components/footer";
 
-import React, { useState } from 'react';
-import './loginstyle.css'
+import { useFeedback } from "../../context/FeedbackContext";
 
+import GameCover from "./assets/Jogo.png";
+import ControleBlueIcon from "./assets/controle-blue.png";
+import LikeBlueIcon from "./assets/like-blue.png";
+import UsuarioIcon from "./assets/usuario.png";
 
-import Navbar from '../../components/navbar/navbar';
-import Footer from '../../components/footer';
+const GameStarRating = ({ media }) => {
+  const rating = parseFloat(media) || 0;
+  const maxStars = 5;
+  const starsArray = Array(maxStars).fill(0);
 
-import GameCover from './assets/Jogo.png'
-import ControleBlueIcon from './assets/controle-blue.png'
-import LikeBlueIcon from './assets/like-blue.png'
-import UsuarioIcon from './assets/usuario.png'
+  return (
+    <div className="stars-container">
+      {starsArray.map((_, index) => {
+        const starValue = index + 1;
+        const isFilled = starValue <= rating;
 
+        return (
+          <span
+            key={index}
+            className={`star ${isFilled ? "star-filled" : "star-empty"}`}
+          >
+            ★
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+const ReviewStars = ({ score }) => {
+  const rating = score || 0;
+  const maxStars = 5;
+  const stars = [];
+
+  for (let i = 1; i <= maxStars; i++) {
+    const isFilled = i <= rating;
+    const starChar = isFilled ? "★" : "☆";
+    stars.push(
+      <span
+        key={i}
+        className={isFilled ? "review-star-filled" : "review-star-empty"}
+      >
+        {starChar}
+      </span>
+    );
+  }
+  return <div className="review-stars-container">{stars}</div>;
+};
 
 const GamePage = () => {
-  
-    
-    
-    const [likeActive, setLikeActive] = useState(false);
-    const [dislikeActive, setDislikeActive] = useState(false);
-    const [userRating, setUserRating] = useState(0); 
-    
-   
-    const handleLikeClick = () => {
-        setLikeActive(true);
-        setDislikeActive(false);
+  const { id } = useParams();
+  const [gameData, setGameData] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  const [assessments, setAssessments] = useState([]);
+  const [isAssessmentsLoading, setIsAssessmentsLoading] = useState(false);
+
+  const [likeActive, setLikeActive] = useState(false);
+  const [dislikeActive, setDislikeActive] = useState(false);
+  const [userRating, setUserRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
+
+  const [isSending, setIsSending] = useState(false);
+
+  const { user, token } = useContext(Authcontext);
+  const { showFeedback } = useFeedback();
+
+  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  const [isRegisterOpen, setIsRegisterOpen] = useState(false);
+
+  const handleCloseLogin = () => setIsLoginOpen(false);
+  const handleOpenLogin = () => setIsLoginOpen(true);
+  const handleCloseRegister = () => setIsRegisterOpen(false);
+
+  const handleOpenRegister = (e) => {
+    if (e) e.preventDefault();
+    setIsLoginOpen(false);
+    setIsRegisterOpen(true);
+  };
+
+  const handleSwitchToLogin = (e) => {
+    if (e) e.preventDefault();
+    setIsRegisterOpen(false);
+    setIsLoginOpen(true);
+  };
+
+  const handleOverlayClick = (e, closeModal) => {
+    if (e.target.classList.contains("overlay")) {
+      closeModal();
+    }
+  };
+
+  const handleActionCheck = (action) => {
+    if (!token) {
+      showFeedback("Faça login para realizar esta ação.", "error");
+      handleOpenLogin();
+      return;
+    }
+    action();
+  };
+
+  const handleLikeClick = () => {
+    handleActionCheck(() => {
+      setLikeActive(true);
+      setDislikeActive(false);
+    });
+  };
+
+  const handleDislikeClick = () => {
+    handleActionCheck(() => {
+      setDislikeActive(true);
+      setLikeActive(false);
+    });
+  };
+
+  const handleStarClick = (value) => {
+    handleActionCheck(() => {
+      setUserRating(value);
+    });
+  };
+
+  const handleSendAssessment = async (e) => {
+    e.preventDefault();
+
+    if (!token) {
+      showFeedback(
+        "Você precisa estar logado para enviar uma avaliação.",
+        "error"
+      );
+      handleOpenLogin();
+      return;
+    }
+
+    let currentUserData = user;
+
+    if (typeof user === "string") {
+      try {
+        currentUserData = JSON.parse(user);
+      } catch (e) {
+        showFeedback(
+          "Erro de autenticação: Falha ao processar dados do usuário.",
+          "error"
+        );
+        handleOpenLogin();
+        return;
+      }
+    }
+
+    if (!currentUserData || !currentUserData.id) {
+      showFeedback(
+        "Erro de autenticação: Os dados do usuário não foram carregados completamente.",
+        "error"
+      );
+      handleOpenLogin();
+      return;
+    }
+
+    if (isSending) return;
+
+    if (userRating === 0 || !reviewComment.trim()) {
+      showFeedback(
+        "Por favor, selecione uma pontuação e escreva um comentário para enviar.",
+        "error"
+      );
+      return;
+    }
+
+    setIsSending(true);
+
+    try {
+      await enviarAvaliacao(
+        currentUserData.id,
+        Number(id),
+        userRating,
+        reviewComment,
+        likeActive,
+        token
+      );
+
+      setUserRating(0);
+      setLikeActive(false);
+      setDislikeActive(false);
+      setReviewComment("");
+
+      showFeedback("Avaliação enviada com sucesso!", "success");
+    } catch (error) {
+      console.error("Erro ao enviar avaliação:", error);
+
+      let errorMessage = "Falha ao enviar avaliação. Tente novamente.";
+
+      if (
+        error.response &&
+        error.response.data &&
+        error.response.data.message
+      ) {
+        errorMessage = error.response.data.message;
+      } else if (error.message) {
+        errorMessage = error.message;
+      }
+
+      showFeedback(errorMessage, "error");
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const renderStars = () => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      stars.push(
+        <span
+          key={i}
+          data-value={i}
+          className={i <= userRating ? "marcada" : ""}
+          onClick={() => handleStarClick(i)}
+        >
+          ★
+        </span>
+      );
+    }
+    return stars;
+  };
+
+  const formatarData = (dataString) => {
+    if (!dataString) return "Data Indisponível";
+    const date = new Date(dataString);
+    return date.toLocaleDateString("pt-BR", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+  };
+
+  useEffect(() => {
+    const fetchGameData = async () => {
+      if (!id) {
+        setError("ID do jogo não fornecido.");
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        setIsLoading(true);
+        const data = await buscarJogoId(Number(id));
+        setGameData(data);
+        setError(null);
+      } catch (err) {
+        console.error("Erro ao carregar detalhes do jogo:", err);
+        setError("Não foi possível carregar os detalhes deste jogo.");
+        setGameData(null);
+      } finally {
+        setIsLoading(false);
+      }
     };
 
-    const handleDislikeClick = () => {
-        setDislikeActive(true);
-        setLikeActive(false);
+    fetchGameData();
+  }, [id]);
+
+  useEffect(() => {
+    const fetchAssessments = async () => {
+      if (!id) return;
+
+      try {
+        setIsAssessmentsLoading(true);
+        const data = await bsucaravaliacoes(Number(id));
+        setAssessments(data);
+      } catch (err) {
+        console.error("Erro ao buscar avaliações:", err);
+      } finally {
+        setIsAssessmentsLoading(false);
+      }
     };
 
-    const handleStarClick = (value) => {
-        setUserRating(value);
-    };
+    if (id) {
+      fetchAssessments();
+    }
+  }, [id]);
 
-    const renderStars = () => {
-        const stars = [];
-        for (let i = 1; i <= 5; i++) {
-            stars.push(
-                <span
-                    key={i}
-                    data-value={i}
-                    className={i <= userRating ? 'marcada' : ''}
-                    onClick={() => handleStarClick(i)}
-                >
-                    ★
-                </span>
-            );
-        }
-        return stars;
-    };
-
-
+  if (error && !isLoading) {
     return (
-        <div>
-           
-            <Navbar /> 
-
-            <main>
-               
-                <section className="banner">
-                    <div className="bg-behind"></div>
-                    <div className="banner-content">
-                        <img src={GameCover} className="game-cover" alt="Capa do Jogo" />
-
-                        <div className="game-info">
-                            <h1 className="game-title">The Quarry</h1>
-                            <p className="game-desc">
-                                Ao anoitecer do último dia do acampamento de verão, nove monitores são jogados em uma imprevisível noite de horrores.
-                                A única coisa pior que os moradores locais sanguinários e as criaturas sinistras que estão caçando eles são as escolhas que você vai ter que fazer para eles sobreviverem.
-                            </p>
-
-                            <div className="tags">
-                                <span>Terror</span>
-                                <span>Decisões</span>
-                                <span>Vários finais</span>
-                                <span>Drama</span>
-                            </div>
-
-                            <div className="rating-line">
-                                <div className="stars">★ ★ ★ ★ ★</div>
-                                <span className="release-date">20/Set/2024</span>
-                                <span className="score">80%</span>
-                            </div>
-                        </div>
-
-                      
-                        <div className="review-box">
-                            <h3>Avalie</h3>
-                            <div className="like-dislike">
-                                <span className={`like ${likeActive ? 'ativo' : ''}`} onClick={handleLikeClick}>
-                                    <img src={ControleBlueIcon} className="icon-review" alt="Gostei" />
-                                </span>
-
-                                <span className={`dislike ${dislikeActive ? 'ativo' : ''}`} onClick={handleDislikeClick}>
-                                    <img src={LikeBlueIcon} className="icon-review" alt="Não gostei" />
-                                </span>
-                            </div>
-                            <div className="stars-box">
-                                {renderStars()}
-                            </div>
-                            <div className="user-info">
-                                <img src={UsuarioIcon} alt="Usuário" className="user-icon" />
-                                <span className="user-name">Usuário</span>
-                            </div>
-                            <textarea className="review-text" placeholder="Sua avaliação..."></textarea>
-                            <button className="send-btn">Enviar</button>
-                        </div>
-                    </div>
-                </section>
-
-               
-                <section className="reviews-header">
-                    <h2>Avaliações</h2>
-                    <div className="order">
-                        <span>Ordenar por:</span>
-                        <select>
-                            <option>Mais recentes</option>
-                            <option>Melhores notas</option>
-                            <option>Piores notas</option>
-                        </select>
-                    </div>
-                </section>
-
-                <section className="reviews-list">
-                   
-                    <div className="review-item">
-                        <div className="review-top">
-                            <img src={UsuarioIcon} alt="Usuário" className="review-user-icon" />
-                            <div className="review-user-info">
-                                <div className="review-username-stars">
-                                    <span className="review-username">username</span>
-                                    <span className="review-stars">★ ★ ★ ★ ☆</span>
-                                </div>
-                                <span className="review-date">Publicada: 06/out/2025</span>
-                            </div>
-                            <div className="review-status">
-                                <i className="fa-solid fa-gamepad"></i>
-                            </div>
-                        </div>
-                        <div className="review-body">
-                            Adorei o jogo, gráficos incríveis e a história prende bastante. Recomendo para quem gosta de decisões difíceis!
-                        </div>
-                    </div>
-
-                    <div className="review-item">
-                        <div className="review-top">
-                            <img src={UsuarioIcon} alt="Usuário" className="review-user-icon" />
-                            <div className="review-user-info">
-                                <div className="review-username-stars">
-                                    <span className="review-username">username2</span>
-                                    <span className="review-stars">★ ★ ★ ☆ ☆</span>
-                                </div>
-                                <span className="review-date">Publicada: 05/out/2025</span>
-                            </div>
-                            <div className="review-status status-red">
-                                <i className="fa-solid fa-gamepad"></i>
-                            </div>
-                        </div>
-                        <div className="review-body">
-                            Achei o jogo interessante, mas senti que alguns finais foram previsíveis.
-                        </div>
-                    </div>
-
-                    <div className="review-item">
-                        <div className="review-top">
-                            <img src={UsuarioIcon} alt="Usuário" className="review-user-icon" />
-                            <div className="review-user-info">
-                                <div className="review-username-stars">
-                                    <span className="review-username">username3</span>
-                                    <span className="review-stars">★ ★ ★ ☆ ☆</span>
-                                </div>
-                                <span className="review-date">Publicada: 05/out/2025</span>
-                            </div>
-                            <div className="review-status status-red">
-                                <i className="fa-solid fa-gamepad"></i>
-                            </div>
-                        </div>
-                        <div className="review-body">
-                            Achei o jogo mais ou menos, às vezes sentia que era meio sem conteúdo para alguns finais.
-                        </div>
-                    </div>
-                </section>
-            </main>
-
-            <Footer/>
+      <div>
+        <Navbar />
+        <div
+          className="error-page"
+          style={{ textAlign: "center", padding: "100px", color: "white" }}
+        >
+          {error || "Jogo não encontrado."}
         </div>
+        <Footer />
+      </div>
     );
+  }
+
+  const { name, sinopse, background_image, genero, data_lancamento, media } =
+    gameData || {};
+
+  const ratingGeral = parseFloat(media) || 0;
+  const mediaPorcentagem = ((ratingGeral / 5) * 100).toFixed(0);
+
+  return (
+    <div>
+      <Navbar />
+
+      {isLoading && (
+        <div className="loading-overlay">
+          <div className="loading-modal-box">
+            <div className="loading-spinner"></div>
+          </div>
+        </div>
+      )}
+
+      <main
+        style={{
+          filter: isLoading ? "blur(3px)" : "none",
+          transition: "filter 0.3s",
+        }}
+      >
+        {!isLoading && gameData && (
+          <>
+            <section className="banner">
+              <div className="bg-behind"></div>
+              <div className="banner-content">
+                <img
+                  src={background_image || GameCover}
+                  className="game-cover"
+                  alt={`Capa do Jogo: ${name}`}
+                />
+
+                <div className="game-info">
+                  <h1 className="game-title">{name}</h1>
+                  <p className="game-desc">{sinopse}</p>
+
+                  <div className="tags">
+                    {genero &&
+                      genero.map((tag, index) => (
+                        <span key={index}>{tag}</span>
+                      ))}
+                  </div>
+
+                  <div className="rating-line">
+                    <div className="stars-container">
+                      <GameStarRating media={media} />
+                    </div>
+
+                    <span className="release-date">
+                      {formatarData(data_lancamento)}
+                    </span>
+                    <span className="score">
+                      {media !== "0.0" ? `${mediaPorcentagem}%` : "Novo"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="review-box">
+                  <h3>Avalie</h3>
+                  <div className="like-dislike">
+                    <span
+                      className={`like ${likeActive ? "ativo" : ""}`}
+                      onClick={handleLikeClick}
+                    >
+                      <img
+                        src={ControleBlueIcon}
+                        className="icon-review"
+                        alt="Gostei"
+                      />
+                    </span>
+                    <span
+                      className={`dislike ${dislikeActive ? "ativo" : ""}`}
+                      onClick={handleDislikeClick}
+                    >
+                      <img
+                        src={LikeBlueIcon}
+                        className="icon-review"
+                        alt="Não gostei"
+                      />
+                    </span>
+                  </div>
+                  <div className="stars-box">{renderStars()}</div>
+                  <div className="user-info">
+                    <img
+                      src={UsuarioIcon}
+                      alt="Usuário"
+                      className="user-icon"
+                    />
+                    {/* Nome do usuário logado ou placeholder */}
+                    <span className="user-name">
+                      {user?.username || "Faça Login"}
+                    </span>
+                  </div>
+                  <textarea
+                    className="review-text"
+                    placeholder={
+                      token ? "Sua avaliação..." : "Faça login para avaliar..."
+                    }
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    disabled={!token} // Desabilita se não estiver logado
+                  ></textarea>
+                  <button
+                    className="send-btn"
+                    onClick={handleSendAssessment}
+                    disabled={!token || isSending} // Desabilita se não estiver logado ou se estiver enviando
+                  >
+                    {isSending ? "ENVIANDO..." : "Enviar"}
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section className="reviews-header">
+              <h2>Avaliações ({assessments.length})</h2>
+              <div className="order">
+                <span>Ordenar por:</span>
+                <select>
+                  <option>Mais recentes</option>
+                  <option>Melhores notas</option>
+                  <option>Piores notas</option>
+                </select>
+              </div>
+            </section>
+
+            <section className="reviews-list">
+              {isAssessmentsLoading ? (
+                <p>Carregando avaliações...</p>
+              ) : assessments.length > 0 ? (
+                assessments.slice(0, 5).map((assessment) => (
+                  <div key={assessment.id} className="review-item">
+                    <div className="review-top">
+                      <img
+                        src={UsuarioIcon}
+                        alt="Usuário"
+                        className="review-user-icon"
+                      />
+                      <div className="review-user-info">
+                        <div className="review-username-stars">
+                          <span className="review-username">
+                            {assessment.user?.username ||
+                              "Usuário Desconhecido"}
+                          </span>
+                          <ReviewStars score={assessment.score} />
+                        </div>
+                        <span className="review-date">
+                          Publicada: {formatarData(assessment.createdAt)}
+                        </span>
+                      </div>
+                      <div className="review-status">
+                        <i className="fa-solid fa-gamepad"></i>
+                      </div>
+                    </div>
+                    <div className="review-body">
+                      {assessment.comment || "Nenhum comentário fornecido."}
+                    </div>
+                  </div>
+                ))
+              ) : (
+                <p>Seja o primeiro a avaliar este jogo!</p>
+              )}
+            </section>
+          </>
+        )}
+      </main>
+
+      <Footer />
+
+      {/* RENDERIZAÇÃO DOS MODAIS (Login e Registro) */}
+      <LoginModal
+        isOpen={isLoginOpen}
+        onClose={handleCloseLogin}
+        onSwitchToRegister={handleOpenRegister}
+        handleOverlayClick={handleOverlayClick}
+      />
+
+      <RegisterModal
+        isOpen={isRegisterOpen}
+        onClose={handleCloseRegister}
+        onSwitchToLogin={handleSwitchToLogin}
+        handleOverlayClick={handleOverlayClick}
+      />
+    </div>
+  );
 };
 
 export default GamePage;

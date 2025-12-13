@@ -8,6 +8,7 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
   const [resposta, setResposta] = useState(null); 
+  const [user, setUser] = useState(null)
   const navigate = useNavigate();
 
  
@@ -34,6 +35,7 @@ export const AuthProvider = ({ children }) => {
     const loadingStoredData = () => {
       const storageToken = localStorage.getItem("token");
       const storedUserData = localStorage.getItem("user_data"); 
+      setUser(storedUserData)
 
       if (storageToken && !isTokenExpired(storageToken)) {
         setToken(storageToken);
@@ -80,8 +82,7 @@ export const AuthProvider = ({ children }) => {
       const response = await capturaLogin(username, senha);
 
       if (response.data.error) {
-       
-        return false;
+        throw new Error(response.data.error.message || "Credenciais inválidas.");
       } else {
        
         const user = response.data.user;
@@ -92,17 +93,25 @@ export const AuthProvider = ({ children }) => {
           nickname: user.nickname,
         };
 
-        
+        setUser(safeUserData)
         localStorage.setItem("user_data", JSON.stringify(safeUserData));
 
         setResposta(safeUserData); 
         setToken(jwtToken);
         localStorage.setItem("token", jwtToken);
-        navigate("/user"); 
+        
         return true;
       }
     } catch (error) {
-      return false;
+       console.error("Erro no AuthContext.signIn:", error);
+        
+        let errorMessage = "Erro de conexão ou credenciais inválidas.";
+        
+        if (error.message && error.message !== "Credenciais inválidas.") {
+            errorMessage = error.message;
+        }
+
+        throw new Error(errorMessage); 
     }
   };
 
@@ -111,13 +120,14 @@ export const AuthProvider = ({ children }) => {
       value={{
         token,
         signIn,
-        resposta, // Dados do usuário
+        resposta, 
         loading,
+        user,
         logout,
-        isAuthenticated: !!token, // Adicionado para facilitar a verificação de login
+        isAuthenticated: !!token,
       }}
     >
-      {loading ? <p>Carregando aplicação...</p> : children}
+      {loading ? <p></p> : children}
     </Authcontext.Provider>
   );
 };

@@ -1,6 +1,5 @@
 import "./userStyle.css";
 import logoUser from "./images/user/aae713bfd52731aef77cc5ad541960a1.jpg";
-import jalaGameBox from "./images/JalaGAMEBOX.png"; // Importação não utilizada, mas mantida
 import BG3 from "./images/game-grid/BG3.jpg";
 import Cp2077 from "./images/game-grid/CP2077.jpg";
 import CS from "./images/game-grid/CS 2.jpg";
@@ -13,11 +12,10 @@ import { useContext } from "react";
 import { Authcontext } from "../../context/auth";
 
 export default function UserProfile() {
-  // Puxa 'resposta' (dados do usuário) e 'loading' (do AuthProvider)
+  
   const { resposta } = useContext(Authcontext);
 
-  // 💡 Correção: Renderização Condicional
-  // Se ainda estiver carregando a aplicação, ou se 'resposta' for null (usuário não logado/dados não carregados)
+  
   if ( !resposta) {
     return (
       <div>
@@ -34,7 +32,7 @@ export default function UserProfile() {
     );
   }
 
-  // O componente completo só renderiza quando 'resposta' tem valor
+
   return (
     <div>
       <Navbar />
@@ -46,7 +44,7 @@ export default function UserProfile() {
               <img src={logoUser} alt="Avatar user" />
             </div>
             <div className="user-details">
-              {/* Agora é seguro acessar as propriedades */}
+              
               <h1 className="user-profile-username">{resposta.username}</h1>
               <p className="user-profile-id">{resposta.nickname}</p>
             </div>

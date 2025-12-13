@@ -1,3 +1,5 @@
+/* src/pages/homepage/styleHome.css */
+
 /* Var apenas para referencia */
 :root{
  --bg-color: #0f1014;
@@ -341,7 +343,7 @@ transform: scale(1.05);
  box-shadow: 0 8px 12px rgba(0,0,0,0.5);
 }
 
-/* FOOTER */
+
 .footer{
  width: 100%;
  background-color: var(--bg-color);
@@ -390,4 +392,173 @@ transform: scale(1.05);
  color: var(--text-primary);
  font-size: 0.8em;
  margin: 10px 0 0 0;
+}
+
+
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; 
+}
+
+.loading-modal-box {
+    background-color: var(--card-bg); 
+    border: 2px solid var(--accent-blue); 
+    border-radius: var(--border-radius); 
+    padding: 30px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 85, 255, 0.5); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    position: relative; 
+    animation: fadeIn 0.3s ease-out;
+}
+
+
+.loading-modal-box::before {
+    content: "PRESS-START-OVERLAY"; 
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    color: var(--text-secondary);
+    font-size: 8px;
+    opacity: 0.7;
+    background-color: var(--card-bg);
+    padding: 0 5px;
+    letter-spacing: 2px;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--accent-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.loading-spinner::after {
+    content: '';
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    border: 2px solid var(--accent-blue);
+    border-radius: 50%;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.loading-message {
+    color: var(--text-primary);
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+
+@media screen and (max-width: 1024px) {
+    .container {
+        padding: 0 20px;
+    }
+    
+    .games-grid {
+       
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    .container {
+      
+        padding: 0 10px; 
+    }
+    
+    .destaque {
+       
+        flex-direction: column; 
+        max-height: none;
+        padding: 10px;
+        margin-top: 20px;
+    }
+    
+    .imagem-destaque, .desc-destaque {
+ 
+        width: 100%;
+        max-width: none;
+    }
+
+ 
+    .imagem-destaque img {
+        height: 300px; 
+    }
+
+    
+    .game-overlay {
+        left: 20px; 
+        bottom: 10px;
+    }
+
+    .desc-destaque {
+        padding: 20px 15px;
+    }
+    
+   
+    .games-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 15px;
+    }
+
+   
+    .list-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .filters {
+       
+        flex-wrap: wrap; 
+        gap: 10px;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+   
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+  
+    .list-header h2, .destaque .desc-destaque h1 {
+        font-size: 1.2rem;
+    }
+    
+    .review-block {
+        padding: 15px;
+    }
 }
