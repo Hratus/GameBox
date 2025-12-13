@@ -41,6 +41,8 @@ export const AuthProvider = ({ children }) => {
         setToken(storageToken);
         if (storedUserData) {
           try {
+            console.log(storedUserData)
+            
             setResposta(JSON.parse(storedUserData)); 
           } catch (e) {
             console.error("Erro ao parsear user_data:", e);
@@ -87,15 +89,16 @@ export const AuthProvider = ({ children }) => {
        
         const user = response.data.user;
         const jwtToken = response.data.token;
+        console.log(user, 'aqui e o user')
         const safeUserData = {
           id: user.id,
           username: user.username,
-          nickname: user.nickname,
+          discord: user.discord,
         };
 
         setUser(safeUserData)
         localStorage.setItem("user_data", JSON.stringify(safeUserData));
-
+        console.log(safeUserData, 'nosso user')
         setResposta(safeUserData); 
         setToken(jwtToken);
         localStorage.setItem("token", jwtToken);
