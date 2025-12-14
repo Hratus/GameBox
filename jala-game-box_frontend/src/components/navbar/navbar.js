@@ -52,7 +52,7 @@ const Navbar = () => {
   return (
     <header>
       <nav className="navbar">
-        <a href="#" className="logo-link">
+        <a href="/" className="logo-link">
           <img
             src={JalaLogoImage}
             alt="logo Jala Gamebox"
