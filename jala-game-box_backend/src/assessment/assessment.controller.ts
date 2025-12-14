@@ -34,7 +34,6 @@ export class AssessmentController {
   ) {
     const userId = req.user.id;
     console.log('User ID extraído do Token:', userId);
-
     return await this.assessmentService.createAssessment(
         userId,
         createAssessmentDto
@@ -51,7 +50,7 @@ export class AssessmentController {
     return await this.assessmentService.findAssessmentsByUserId(id);
   }
 
-  // 💡 NOVA ROTA: Buscar avaliações pelo ID do Jogo
+
   @Get('/:gameId')
   
   async getAssessmentsByGame(@Param('gameId', ParseIntPipe) gameId: number) {
