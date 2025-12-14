@@ -1,8 +1,8 @@
-
 import React, { useEffect, useState } from "react";
 import { useNavigate } from 'react-router-dom';
 import "./styleHome.css";
-import { capturaJogos } from "../../services/capturarjogos";
+import { capturaJogos } from "../../services/capturarjogos"; 
+import { buscarPorNome } from "../../services/buscarPorNome";
 import Navbar from "../../components/navbar/navbar";
 import Footer from "../../components/footer";
 
@@ -10,9 +10,14 @@ const JalaGameboxHome = () => {
     const [gameList, setGameList] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchQuery, setSearchQuery] = useState(''); 
     
    
     const navigate = useNavigate();
+
+    const handleSearch = (query) => { 
+        setSearchQuery(query);
+    }
 
     useEffect(()=>{
         const fetchGames = async ()=>{
@@ -20,7 +25,14 @@ const JalaGameboxHome = () => {
                 setError(null)
                 setIsLoading(true)
 
-                const data = await capturaJogos()
+                let data;
+                if (searchQuery.trim() === '') {
+                  
+                    data = await capturaJogos()
+                } else {
+                    
+                    data = await buscarPorNome(searchQuery); 
+                }
 
                 if (Array.isArray(data)) {
                     setGameList(data);
@@ -39,11 +51,12 @@ const JalaGameboxHome = () => {
             }
         }
         fetchGames();
-    }, [])
+    }, [searchQuery]) 
 
 
     const highlightedGame = gameList.find(game => game.id === 8);
     const isHighlightReady = !isLoading && !error && highlightedGame;
+    const isSearching = searchQuery.trim() !== '';
 
     const formatarData = (dataString) => {
         if (!dataString) return 'Aguardando';
@@ -60,7 +73,7 @@ const JalaGameboxHome = () => {
 
     return (
         <div className="jala-gamebox-wrapper">
-            <Navbar />
+            <Navbar onSearch={handleSearch} />
 
            
             {isLoading && (
@@ -73,64 +86,68 @@ const JalaGameboxHome = () => {
             )}
 
             <div className="container">
-                <div className="destaque">
-                    {isHighlightReady ? (
-                        <> 
-                            <div 
-                                className="imagem-destaque" 
-                                onClick={() => handleGameClick(highlightedGame.id)} //  AÇÃO DE CLIQUE
-                            >
-                              
-                                <img
-                                    src={highlightedGame.background_image}
-                                    alt={`Capa do jogo: ${highlightedGame.name}`}
-                                    className="full-width-img"
-                                    height="450px"
-                                />
-                                <div className="game-overlay">
-                                   
-                                    <span className="score-badge"></span>
-                                </div>
-
-                                <div className="indicador-carrossel">
-                                    <div className="bar active"></div>
-                                    <div className="bar"></div>
-                                    <div className="bar"></div>
-                                </div>
-                            </div>
-                            
-                           
-                            <div className="desc-destaque">
-                                <h1>{highlightedGame.name}</h1>
-                                <p className="description">
-                                    {highlightedGame.sinopse}
-                                </p>
-                                <div className="tags">
-                                    {highlightedGame.genero.map((tag, index) => (
-                                        <span key={index}>{tag}</span>
-                                    ))}
-                                </div>
-                                <p className="data-lanc">
-                                    Data de lançamento: {formatarData(highlightedGame.data_lancamento)}
-                                </p>
-                                <div className="review-block">
-                                    <div className="user-rating">
-                                        <span className="review-user">Pedro Hatus</span>
-                                        <span className="stars">★★★★★</span>
+                
+                {!isSearching && (
+                    <div className="destaque">
+                        {isHighlightReady ? (
+                            <> 
+                                <div 
+                                    className="imagem-destaque" 
+                                    onClick={() => handleGameClick(highlightedGame.id)} 
+                                >
+                                
+                                    <img
+                                        src={highlightedGame.background_image}
+                                        alt={`Capa do jogo: ${highlightedGame.name}`}
+                                        className="full-width-img"
+                                        height="450px"
+                                    />
+                                    <div className="game-overlay">
+                                    
+                                        <span className="score-badge"></span>
                                     </div>
-                                    <p className="review-text">
-                                        {" "}
-                                        "O novo título mais aguardado de 2025!"
-                                    </p>
+
+                                    <div className="indicador-carrossel">
+                                        <div className="bar active"></div>
+                                        <div className="bar"></div>
+                                        <div className="bar"></div>
+                                    </div>
                                 </div>
+                                
+                            
+                                <div className="desc-destaque">
+                                    <h1>{highlightedGame.name}</h1>
+                                    <p className="description">
+                                        {highlightedGame.sinopse}
+                                    </p>
+                                    <div className="tags">
+                                        {highlightedGame.genero.map((tag, index) => (
+                                            <span key={index}>{tag}</span>
+                                        ))}
+                                    </div>
+                                    <p className="data-lanc">
+                                        Data de lançamento: {formatarData(highlightedGame.data_lancamento)}
+                                    </p>
+                                    <div className="review-block">
+                                        <div className="user-rating">
+                                            <span className="review-user">Pedro Hatus</span>
+                                            <span className="stars">★★★★★</span>
+                                        </div>
+                                        <p className="review-text">
+                                            {" "}
+                                            "O novo título mais aguardado de 2025!"
+                                        </p>
+                                    </div>
+                                </div>
+                            </>
+                        ) : (
+                            <div className="placeholder-destaque">
+                                {error ? "Destaque não encontrado devido a um erro." : "Carregando destaque..."} 
                             </div>
-                        </>
-                    ) : (
-                        <div className="placeholder-destaque">
-                            {error ? "Destaque não encontrado devido a um erro." : "Carregando destaque..."} 
-                        </div>
-                    )}
-                </div>
+                        )}
+                    </div>
+                )}
+                {/* FIM DA CONDICIONAL */}
 
                 <section className="games-list-section">
                     <div className="list-header">
@@ -165,7 +182,9 @@ const JalaGameboxHome = () => {
                     {error ? (
                         <div className="error-state">{error}</div> 
                     ) : gameList.length === 0 ? (
-                        <div className="empty-state">Nenhum jogo encontrado.</div>
+                        <div className="empty-state">
+                            {searchQuery ? `Nenhum jogo encontrado para a busca "${searchQuery}".` : "Nenhum jogo encontrado."} 
+                        </div>
                     ) : (
                         <div className="games-grid">
                             {Array.isArray(gameList) && gameList.map((game) => (

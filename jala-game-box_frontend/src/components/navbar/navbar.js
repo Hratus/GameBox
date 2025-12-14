@@ -1,5 +1,4 @@
-import React, { useContext, useState } from "react";
-import "./navbar.css";
+import React, { useContext, useState } from "react"; 
 import LoginModal from "../loginModal/loginModal";
 import RegisterModal from "../registerModal/registerModal";
 import { useNavigate } from "react-router-dom"; 
@@ -8,15 +7,23 @@ import JalaLogoImage from "./assets/JalaLogo.png";
 import { Authcontext } from "../../context/auth";
 
 
-const Navbar = () => {
+const Navbar = ({ onSearch }) => {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
-  
+  const [searchTerm, setSearchTerm] = useState(""); 
   
   const { token } = useContext(Authcontext);
   const navigate = useNavigate(); 
 
  
+  const executeSearch = (e) => {
+    e.preventDefault(); 
+    if(onSearch) {
+        onSearch(searchTerm); 
+    }
+  };
+
+
   
   const handleOpenLogin = (e) => {
     if (e) e.preventDefault();
@@ -60,13 +67,18 @@ const Navbar = () => {
           />
         </a>
 
-        <div className="search-bar">
-          <input type="text" placeholder="Buscar jogos..." />
-          <button className="search-btn">
+        <form className="search-bar" onSubmit={executeSearch}> 
+          <input 
+            type="text" 
+            placeholder="Buscar jogos..." 
+            value={searchTerm} 
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+          <button type="submit" className="search-btn"> 
            
             🔍
           </button>
-        </div>
+        </form>
 
         <div className="user-profile" onClick={handleProfileClick}>
           <div className="avatar"></div>
