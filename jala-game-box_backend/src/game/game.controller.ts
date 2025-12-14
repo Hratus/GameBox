@@ -1,4 +1,5 @@
 import {
+    BadRequestException,
     Body,
     Controller,
     Delete, FileTypeValidator,
@@ -6,7 +7,7 @@ import {
     HttpStatus,
     MaxFileSizeValidator, Param,
     ParseFilePipe, ParseIntPipe, Patch,
-    Post,
+    Post, Query,
     UploadedFile,
     UseInterceptors
 } from '@nestjs/common';
@@ -18,15 +19,26 @@ import {UpdateGameDto} from "./dto/UpdateGameDto";
 @Controller('/game')
 export class GameController {
     constructor(private readonly gameService: GameService) {}
+
+    //Volta todos os jogos
     @Get()
     async returnGames(){
         return await this.gameService.returnAllGames();
     }
 
+    //Cria um novo jogo
     @Post()
     async createNewGame(@Body() body: CreateGameDto){
         return await this.gameService.createGame(body);
     }
+
+    // Mostra o TOP 3 Jogos mais Bem avaliados
+    @Get('destaques')
+    async spotligthGames(){
+        return await this.gameService.jogosEmDestaque();
+    }
+
+
     ///Esse é o do upload das imagens
     @Post('upload')
     @UseInterceptors(FileInterceptor('file'))
@@ -49,26 +61,31 @@ export class GameController {
         return await this.gameService.listAllImages();
     }
 
+    //Deleta todos os jogos
+    @Delete()
+    async deletGames(){
+        return await this.gameService.deleteAll();
+    }
+    //Pega um jogo por ID
     @Get(":id")
     async getGameById(
         @Param('id', ParseIntPipe) id: number
     ){
         return this.gameService.findGameById(id)
     }
-   
+
+    //Buscador de jogos por nome
+    @Get("/search/:name")
+    async searchGameByName(@Param('name') name: string){
+        return await this.gameService.buscarJogoPorNome(name)
+    }
+    //atualiza um jogo
     @Patch(':id')
     async updateGame(
         @Param('id', ParseIntPipe) id: number,
         @Body() body: UpdateGameDto
     ) {
         return await this.gameService.update(id, body);
-    }
-
-
-
-    @Delete()
-    async deletGames(){
-        return await this.gameService.deleteAll();
     }
 
 

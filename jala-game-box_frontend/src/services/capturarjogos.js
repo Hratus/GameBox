@@ -10,4 +10,10 @@ export const capturaJogos = async () => {
     console.error(e.message);
     throw e;
   }
-};
+}
+
+
+
+
+
+

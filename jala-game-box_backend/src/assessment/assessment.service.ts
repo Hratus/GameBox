@@ -104,4 +104,26 @@ export class AssessmentService {
 
     return assessments;
   }
+
+  //Melhores avaliações
+  async ordenarPor(gameId: number, ordenacao: string) {
+
+
+    let orderOption: any = { createdAt: 'DESC' }; //Mais recentes primeiro
+
+    if (ordenacao === 'melhores') {
+      orderOption = { score: 'DESC' }; // 5.0 -> 0.0
+    } else if (ordenacao === 'piores') {
+      orderOption = { score: 'ASC' };  // 0.0 -> 5.0
+    }
+
+    return await this.assessmentRepository.find({
+      where: {
+        game: { id: gameId }
+      },
+      relations: ['user'], // Traz quem comenta
+      order: orderOption,
+    });
+  }
+
 }

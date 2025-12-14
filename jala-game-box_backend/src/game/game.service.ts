@@ -1,7 +1,15 @@
-import {BadRequestException, HttpException, HttpStatus, Injectable, NotFoundException} from '@nestjs/common';
+import {
+    BadRequestException,
+    Get,
+    HttpException,
+    HttpStatus,
+    Injectable,
+    NotFoundException,
+    Query
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Game } from 'src/entities/game';
-import { Repository } from 'typeorm';
+import {ILike, Repository} from 'typeorm';
 import { CreateGameDto } from './dto/CreateGameDto';
 import { Catalogo } from '../entities/catalogue';
 import {createClient, SupabaseClient} from "@supabase/supabase-js";
@@ -141,7 +149,7 @@ export class GameService {
         return await this.gameRepository.save(game);
     }
 
-async findGameById(id: number): Promise<Game> {
+    async findGameById(id: number): Promise<Game> {
         const game = await this.gameRepository.findOne({
             where: { id },
             relations: ['catalogo'], 
@@ -152,6 +160,28 @@ async findGameById(id: number): Promise<Game> {
         }
 
         return game;
+    }
+
+    async buscarJogoPorNome(nome: string) {
+
+        return await this.gameRepository.find({
+            where: {
+
+                name: ILike(`%${nome}%`),
+            },
+            relations: ['catalogo'],
+        });
+    }
+
+    async jogosEmDestaque() {
+        return await this.gameRepository.find({
+
+            order: {
+                media: 'DESC',
+            },
+
+            take: 3,
+        });
     }
 
 
