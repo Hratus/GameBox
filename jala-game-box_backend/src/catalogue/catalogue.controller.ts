@@ -23,9 +23,9 @@ export class CatalogueController {
         return await this.catalogoService.deletarTudo();
     }
     //aqui ele pega todos os jogos de 1 catlogo, so pasasr o titulo
-    @Get(':titulo')
+    @Get('buscar/:titulo')
     async findCatalogoByTitulo(@Param('titulo') titulo: string) {
-        return await this.catalogoService.listarJogosPorTitulo(titulo);
+        return await this.catalogoService.listarJogosPorCatalogo(titulo);
     }
 
 }

@@ -21,7 +21,7 @@ export class CatalogueService {
     }
 
     //so chamar todos de titulo
-    async listarJogosPorTitulo(titulo: string) {
+    async listarJogosPorCatalogo(titulo: string) {
 
         const catalogo = await this.catalogoRepository.findOne({
             where: {
@@ -47,6 +47,8 @@ export class CatalogueService {
         // você deve ter configurado { onDelete: 'CASCADE' } lá na entidade Jogo (@ManyToOne).
         return await this.catalogoRepository.clear();
     }
+
+
 
 
 
