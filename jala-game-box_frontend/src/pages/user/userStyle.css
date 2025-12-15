@@ -1,0 +1,295 @@
+:root {
+    --bg-color: #0f1014;
+    --card-bg: #1a1c23;
+    --accent-blue: #0055ff;
+    --text-primary: #FFFFFF;
+    --text-secondary: #a0a0a0;
+    --header-color: #000;
+    --border-radius: 12px;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+main {
+    flex-grow: 1;
+    flex: 1;
+}
+
+
+
+.app-container {
+
+    padding: 0 40px;
+}
+
+
+.user-info-badge {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar-small {
+
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    border: 1px solid var(--text-secondary);
+    cursor: pointer;
+}
+
+.user-profile-arrow {
+
+    font-size: 10px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+
+.user-profile-header {
+
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.user-profile-info {
+
+    display: flex;
+    align-items: center;
+}
+
+.user-profile-avatar-large {
+
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--accent-blue);
+    margin-right: 20px;
+
+}
+
+.user-profile-avatar-large img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user-profile-username {
+
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.user-profile-id {
+
+    color: var(--text-secondary);
+    font-size: 1em;
+    margin: 5px 0 0 0;
+}
+
+.user-profile-edit-btn {
+
+    background-color: var(--accent-blue);
+    color: var(--text-primary);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: opacity 0.2s;
+}
+
+.user-profile-edit-btn:hover {
+    opacity: 0.9;
+}
+
+
+.user-games-liked-section {
+
+    margin-top: 60px;
+}
+
+.user-games-section-title {
+
+    font-size: 1.5rem;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+}
+
+.user-games-section-divider {
+
+    height: 1px;
+    background-color: #950c0c;
+    margin-bottom: 30px;
+}
+
+.user-games-grid {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 10px;
+}
+
+.user-game-card {
+
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    padding-bottom: 20px;
+    transition: transform 0.1s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-game-card img {
+    width: 100%;
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover
+}
+
+.user-game-card:hover {
+    transform: scale(1.05);
+}
+
+.user-card-content h4 {
+
+    color: var(--text-primary);
+    font-size: 1em;
+    font-weight: 500;
+    margin: 0 0 5px 0;
+    flex-wrap: 1;
+    padding: 0 10px;
+}
+
+.user-card-info {
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+}
+
+.user-score-badge-small {
+
+    background-color: #388e3c;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.75em;
+    min-width: 20px;
+    text-align: center;
+}
+
+.user-rating-stars {
+
+    font-size: 1.1em;
+    letter-spacing: -2px;
+}
+
+.user-rating-stars .star {
+
+    display: inline-block;
+}
+
+.user-rating-stars .star-filled {
+
+    color: var(--accent-blue);
+}
+
+.user-rating-stars .star-empty {
+
+    color: #555;
+}
+
+
+
+
+@media screen and (max-width: 1024px) {
+    .user-games-grid {
+
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+    .app-container {
+        padding: 0 20px;
+    }
+
+    .user-profile-header {
+
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 20px;
+    }
+
+    .user-profile-info {
+
+        flex-direction: row;
+    }
+
+    .user-profile-avatar-large {
+        width: 80px;
+        height: 80px;
+    }
+
+    .user-games-liked-section {
+        margin-top: 40px;
+    }
+
+    .user-games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+    .app-container {
+        padding: 0 10px;
+    }
+
+    .user-profile-avatar-large {
+
+        display: none;
+    }
+
+    .user-profile-info {
+
+        text-align: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .user-profile-username {
+        font-size: 1.5em;
+    }
+
+    .user-games-grid {
+        grid-template-columns: 1fr;
+    }
+}
