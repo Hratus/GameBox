@@ -63,12 +63,9 @@
 }
 
 
-/* ========================================================= */
-/* NOVOS ESTILOS PARA O DROPDOWN DE PERFIL (CORRIGIDO) */
-/* ========================================================= */
 
-.profile-area { /* CORRIGIDO: Adicionado o ponto (.) */
-    position: relative; /* Container pai para o posicionamento do dropdown */
+.profile-area { 
+    position: relative; 
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -76,11 +73,11 @@
 
 .profile-dropdown {
     position: absolute;
-    top: 100%; /* Posiciona abaixo do user-profile */
+    top: 100%; 
     right: 0;
     margin-top: 10px; 
     
-    /* Cores ajustadas: #1a1c23 é o card-bg */
+    
     background-color: #1a1c23; 
     border: 1px solid rgba(255, 255, 255, 0.1);
     
@@ -95,7 +92,7 @@
 }
 
 .profile-dropdown::before {
-    /* Cria uma seta para indicar a origem do menu */
+   
     content: '';
     position: absolute;
     top: -6px;
@@ -108,7 +105,7 @@
 }
 
 .profile-dropdown .dropdown-username {
-    /* Cor ajustada: #0055ff é o accent-blue */
+   
     color: #0055ff; 
     padding: 5px 15px 10px;
     font-weight: bold;
@@ -123,7 +120,7 @@
     border: none;
     text-align: left;
     padding: 8px 15px;
-    color: #FFFFFF; /* text-primary */
+    color: #FFFFFF; 
     cursor: pointer;
     transition: background-color 0.2s;
     font-size: 0.9em;
@@ -133,7 +130,7 @@
     background-color: rgba(0, 85, 255, 0.15); 
 }
 
-/* Estilo específico para o botão de Sair */
+
 .profile-dropdown .logout-btn {
     color: #ff4d4f; 
     margin-top: 5px;
