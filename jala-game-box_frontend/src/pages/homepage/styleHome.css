@@ -338,7 +338,7 @@ transition: scale 0.2s ease-in-out;
 
 .game-card img{
  width: 100%;
- height: 100%;
+ height: 150px;
  object-fit: cover;
  border-radius: 8px;
  transition: transform 0.3s ease;

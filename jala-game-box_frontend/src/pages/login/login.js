@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useContext } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom"; // Importado useNavigate
 import { buscarJogoId } from "../../services/buscarJogoId";
 import { bsucaravaliacoes } from "../../services/buscarAvaliacoes";
 import { enviarAvaliacao } from "../../services/enviarAvalicao";
@@ -53,17 +53,20 @@ const ReviewStars = ({ score }) => {
     stars.push(
       <span
         key={i}
-        className={isFilled ? "review-star-filled" : "review-star-empty"}
+       
+        className={isFilled ? "star-filled" : "star-empty"}
       >
         {starChar}
       </span>
     );
   }
-  return <div className="review-stars-container">{stars}</div>;
+ 
+  return <div className="review-stars">{stars}</div>; 
 };
 
 const GamePage = () => {
   const { id } = useParams();
+  const navigate = useNavigate(); 
   const [gameData, setGameData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -220,6 +223,11 @@ const GamePage = () => {
     }
   };
 
+  
+  const handleSearch = (query) => {
+    navigate(`/?search=${query}`);
+  };
+
   const renderStars = () => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
@@ -295,7 +303,7 @@ const GamePage = () => {
   if (error && !isLoading) {
     return (
       <div>
-        <Navbar />
+        <Navbar onSearch={handleSearch} /> 
         <div
           className="error-page"
           style={{ textAlign: "center", padding: "100px", color: "white" }}
@@ -315,7 +323,7 @@ const GamePage = () => {
 
   return (
     <div>
-      <Navbar />
+      <Navbar onSearch={handleSearch} /> 
 
       {isLoading && (
         <div className="loading-overlay">
@@ -465,7 +473,7 @@ const GamePage = () => {
                         </span>
                       </div>
                       <div className="review-status">
-                        <i className="fa-solid fa-gamepad"></i>
+                        <img src={ControleBlueIcon}  className="icon-review"/>
                       </div>
                     </div>
                     <div className="review-body">

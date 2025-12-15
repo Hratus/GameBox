@@ -7,7 +7,7 @@ const LoginModal = ({
   isOpen,
   onClose,
   onSwitchToRegister,
-  handleOverlayClick,
+  
 }) => {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
@@ -55,7 +55,6 @@ const LoginModal = ({
     <div
       id="login-overlay"
       className="overlay"
-      onClick={(e) => handleOverlayClick(e, onClose)}
       style={{ display: "flex" }}
     >
       <div className="login-card">

@@ -1,14 +1,12 @@
-// components/RegisterModal.jsx
 
 import React, { useState } from "react";
 import { registerUser } from "../../services/registeruser";
-import { useFeedback } from "../../context/FeedbackContext"; // Hook para feedback
+import { useFeedback } from "../../context/FeedbackContext"; 
 
 const RegisterModal = ({
   isOpen,
   onClose,
   onSwitchToLogin,
-  handleOverlayClick,
 }) => {
   const [userName, setUserName] = useState("");
   const [password, setPassword] = useState("");
@@ -85,7 +83,6 @@ const RegisterModal = ({
     <div
       id="register-overlay"
       className="overlay"
-      onClick={(e) => handleOverlayClick(e, onClose)}
       style={{ display: "flex" }}
     >
       <div className="register-card">

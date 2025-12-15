@@ -6,7 +6,14 @@
     background-color: #000;
     margin: 0;
 }
-
+.user_avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: 0.2s;
+    cursor: pointer;
+}
 .logo-img {
     display: block;
     max-height: 100px;
@@ -53,6 +60,100 @@
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+
+/* ========================================================= */
+/* NOVOS ESTILOS PARA O DROPDOWN DE PERFIL (CORRIGIDO) */
+/* ========================================================= */
+
+.profile-area { /* CORRIGIDO: Adicionado o ponto (.) */
+    position: relative; /* Container pai para o posicionamento do dropdown */
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.profile-dropdown {
+    position: absolute;
+    top: 100%; /* Posiciona abaixo do user-profile */
+    right: 0;
+    margin-top: 10px; 
+    
+    /* Cores ajustadas: #1a1c23 é o card-bg */
+    background-color: #1a1c23; 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+    min-width: 150px;
+    z-index: 1000;
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.15s ease-out forwards;
+}
+
+.profile-dropdown::before {
+    /* Cria uma seta para indicar a origem do menu */
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 25px; 
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 6px solid #1a1c23; 
+}
+
+.profile-dropdown .dropdown-username {
+    /* Cor ajustada: #0055ff é o accent-blue */
+    color: #0055ff; 
+    padding: 5px 15px 10px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+.profile-dropdown .dropdown-button {
+    background: none;
+    border: none;
+    text-align: left;
+    padding: 8px 15px;
+    color: #FFFFFF; /* text-primary */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.9em;
+}
+
+.profile-dropdown .dropdown-button:hover {
+    background-color: rgba(0, 85, 255, 0.15); 
+}
+
+/* Estilo específico para o botão de Sair */
+.profile-dropdown .logout-btn {
+    color: #ff4d4f; 
+    margin-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.profile-dropdown .logout-btn:hover {
+    background-color: rgba(255, 77, 79, 0.2); 
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 

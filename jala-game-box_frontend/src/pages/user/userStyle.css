@@ -157,11 +157,15 @@ main {
     overflow: hidden;
     padding-bottom: 20px;
     transition: transform 0.1s ease-in-out;
+    display: flex;
+    flex-direction: column;
 }
 
 .user-game-card img {
     width: 100%;
+    height: 150px;
     border-radius: 8px;
+    object-fit: cover
 }
 
 .user-game-card:hover {
@@ -174,6 +178,7 @@ main {
     font-size: 1em;
     font-weight: 500;
     margin: 0 0 5px 0;
+    flex-wrap: 1;
     padding: 0 10px;
 }
 
