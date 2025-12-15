@@ -29,7 +29,7 @@ O projeto adota uma arquitetura **Monorepo** (Front e Back no mesmo repositório
 
 ### ⚙️ Backend (API & Servidor)
 * **Node.js**: Ambiente de execução.
-* **Next.js**: Framework para rotas de API e otimização do servidor.
+* **Nest.js**: Framework para rotas de API e otimização do servidor.
 * **Dotenv**: Gerenciamento de variáveis de ambiente.
 
 ---
