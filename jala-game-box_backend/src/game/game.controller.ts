@@ -13,28 +13,38 @@ import {
 } from '@nestjs/common';
 import { GameService } from './game.service';
 import { CreateGameDto } from './dto/CreateGameDto';
-import { FileInterceptor } from "@nestjs/platform-express";
-import { UpdateGameDto } from "./dto/UpdateGameDto";
+import {FileInterceptor} from "@nestjs/platform-express";
+import {UpdateGameDto} from "./dto/UpdateGameDto";
 
 @Controller('/game')
 export class GameController {
-    constructor(private readonly gameService: GameService) { }
+    constructor(private readonly gameService: GameService) {}
 
     //Volta todos os jogos
     @Get()
-    async returnGames() {
+    async returnGames(){
         return await this.gameService.returnAllGames();
     }
+    // rota deve ser usada /filtro?genero={NOME_DO_GENERO_DEVE_SER_MAIUSCULO}
+    @Get('filtro')
+    async findByGenre(@Query('genero') genero: string) {
+        if (!genero) {
+            throw new BadRequestException('Por favor, informe um gênero.');
+        }
 
+
+        return await this.gameService.buscarPorGenero(genero);
+
+    }
     //Cria um novo jogo
     @Post()
-    async createNewGame(@Body() body: CreateGameDto) {
+    async createNewGame(@Body() body: CreateGameDto){
         return await this.gameService.createGame(body);
     }
 
     // Mostra o TOP 3 Jogos mais Bem avaliados
     @Get('destaques')
-    async spotligthGames() {
+    async spotligthGames(){
         return await this.gameService.jogosEmDestaque();
     }
 
@@ -63,20 +73,20 @@ export class GameController {
 
     //Deleta todos os jogos
     @Delete()
-    async deletGames() {
+    async deletGames(){
         return await this.gameService.deleteAll();
     }
     //Pega um jogo por ID
     @Get(":id")
     async getGameById(
         @Param('id', ParseIntPipe) id: number
-    ) {
+    ){
         return this.gameService.findGameById(id)
     }
 
     //Buscador de jogos por nome
     @Get("/search/:name")
-    async searchGameByName(@Param('name') name: string) {
+    async searchGameByName(@Param('name') name: string){
         return await this.gameService.buscarJogoPorNome(name)
     }
     //atualiza um jogo
@@ -88,17 +98,7 @@ export class GameController {
         return await this.gameService.update(id, body);
     }
 
-    // rota deve ser usada /filtro?genero={NOME_DO_GENERO_DEVE_SER_MAIUSCULO}
-    @Get('filtro')
-    async findByGenre(@Query('genero') genero: string) {
-        if (!genero) {
-            throw new BadRequestException('Por favor, informe um gênero.');
-        }
 
-
-        return await this.gameService.buscarPorGenero(genero);
-
-    }
 
 
 
