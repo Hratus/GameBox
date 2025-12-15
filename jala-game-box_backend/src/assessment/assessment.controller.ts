@@ -24,7 +24,7 @@ interface RequestWithUser extends Request {
 
 @Controller('assessments')
 export class AssessmentController {
-  constructor(private readonly assessmentService: AssessmentService) {}
+  constructor(private readonly assessmentService: AssessmentService) { }
 
   @UseGuards(AuthGuard)
   @Post()
@@ -35,8 +35,8 @@ export class AssessmentController {
     const userId = req.user.id;
     console.log('User ID extraído do Token:', userId);
     return await this.assessmentService.createAssessment(
-        userId,
-        createAssessmentDto
+      userId,
+      createAssessmentDto
     );
   }
 
@@ -44,7 +44,14 @@ export class AssessmentController {
   async findAll() {
     return await this.assessmentService.returnAllAsssessment();
   }
+  @Get('avaliacao/:userId')
+  async getUserAssessments(
 
+    @Param('userId', ParseIntPipe) userId: number
+  ) {
+
+    return await this.assessmentService.returnJustAssessment(userId);
+  }
   @Get('user/:id')
   async getCommentsByUser(@Param('id', ParseIntPipe) id: number) {
     return await this.assessmentService.findAssessmentsByUserId(id);
@@ -52,7 +59,7 @@ export class AssessmentController {
 
 
   @Get('/:gameId')
-  
+
   async getAssessmentsByGame(@Param('gameId', ParseIntPipe) gameId: number) {
     console.log('Buscando avaliações para Game ID:', gameId);
     return await this.assessmentService.findAssessmentsByGameId(gameId);
@@ -62,8 +69,8 @@ export class AssessmentController {
   //piores {id}?sort=piores
   @Get('orderby/:gameId')
   async getAssessmentsbyRate(
-      @Param('gameId', ParseIntPipe) gameId: number,
-      @Query('sort') sort: string
+    @Param('gameId', ParseIntPipe) gameId: number,
+    @Query('sort') sort: string
   ) {
     return await this.assessmentService.ordenarPor(gameId, sort);
   }

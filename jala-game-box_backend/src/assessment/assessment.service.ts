@@ -9,12 +9,12 @@ import { CreateAssessmentDto } from './dto/CreateAssessmentDto';
 @Injectable()
 export class AssessmentService {
   constructor(
-      @InjectRepository(Assessment)
-      private assessmentRepository: Repository<Assessment>,
-      @InjectRepository(Game)
-      private gameRepository: Repository<Game>,
-      private dataSource: DataSource,
-  ) {}
+    @InjectRepository(Assessment)
+    private assessmentRepository: Repository<Assessment>,
+    @InjectRepository(Game)
+    private gameRepository: Repository<Game>,
+    private dataSource: DataSource,
+  ) { }
 
   async createAssessment(userId: number, dto: CreateAssessmentDto): Promise<Assessment> {
     const { gameId, score, comment } = dto;
@@ -52,10 +52,10 @@ export class AssessmentService {
 
 
       const { avg } = await manager
-          .createQueryBuilder(Assessment, 'assessment')
-          .select('AVG(assessment.score)', 'avg')
-          .where('assessment.gameId = :gameId', { gameId })
-          .getRawOne();
+        .createQueryBuilder(Assessment, 'assessment')
+        .select('AVG(assessment.score)', 'avg')
+        .where('assessment.gameId = :gameId', { gameId })
+        .getRawOne();
 
 
       const novaMedia = Number(avg).toFixed(1);
@@ -74,7 +74,7 @@ export class AssessmentService {
 
   }
 
-  async returnAllAsssessment(){
+  async returnAllAsssessment() {
     return this.assessmentRepository.find();
   }
 
@@ -98,7 +98,7 @@ export class AssessmentService {
       where: {
         game: { id: gameId },
       },
-    relations: ['user', 'game'],
+      relations: ['user', 'game'],
     });
     console.log(assessments)
 
@@ -125,5 +125,30 @@ export class AssessmentService {
       order: orderOption,
     });
   }
+  async returnJustAssessment(userId: number) {
+    const avaliation = await this.assessmentRepository.find({
+      where: {
+        user: { id: userId }
+      },
+      relations: {
+        game: true
+      },
+      select: {
+        id: true,
+        score: true,
 
+        game: {
+          id: true,
+          name: true,
+          background_image: true,
+          genero: true
+        }
+      }
+
+
+
+
+    })
+    return avaliation;
+  }
 }

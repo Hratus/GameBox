@@ -9,12 +9,12 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Game } from 'src/entities/game';
-import {ILike, Repository} from 'typeorm';
+import { ArrayContains, ILike, Repository } from 'typeorm';
 import { CreateGameDto } from './dto/CreateGameDto';
 import { Catalogo } from '../entities/catalogue';
-import {createClient, SupabaseClient} from "@supabase/supabase-js";
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import 'multer';
-import {UpdateGameDto} from "./dto/UpdateGameDto";
+import { UpdateGameDto } from "./dto/UpdateGameDto";
 @Injectable()
 export class GameService {
     private supabase: SupabaseClient;
@@ -133,16 +133,16 @@ export class GameService {
 
         return fileUrls;
     }
-    
+
     async update(id: number, updateGameDto: UpdateGameDto) {
-        
+
         const game = await this.gameRepository.findOne({ where: { id } });
 
         if (!game) {
             throw new NotFoundException(`Jogo com ID ${id} não encontrado`);
         }
 
-      
+
         this.gameRepository.merge(game, updateGameDto);
 
 
@@ -152,7 +152,7 @@ export class GameService {
     async findGameById(id: number): Promise<Game> {
         const game = await this.gameRepository.findOne({
             where: { id },
-            relations: ['catalogo'], 
+            relations: ['catalogo'],
         });
 
         if (!game) {
@@ -183,6 +183,12 @@ export class GameService {
             take: 3,
         });
     }
-
+    async buscarPorGenero(genero: string) {
+        return await this.gameRepository.find({
+            where: {
+                genero: ArrayContains([genero])
+            }
+        });
+    }
 
 }
